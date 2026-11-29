@@ -109,10 +109,5 @@ No. Both sources expose catalogue information only (title, synopsis, genre). Cha
 - Each module's `hosts` allow-list is restricted to `daosearch.io`, `leida.lzys.cc`, `p3-novel.byteimg.com` and `bookcover.yuewen.com`.
 - The rule files and scripts in this repository are released under the [MIT licence](LICENSE). Licence and trademark terms for the upstream application are set out in that project's `LICENSE` and `TRADEMARKS.md`.
 
-## Author
-
-The owner of this repository
-
-Generated and maintained by Hermes Agent ([Nous Research](https://nousresearch.com)).
-
-Maintenance procedure: edit the module, increment `version` and the corresponding entry in the index, upload the files, purge the jsDelivr cache, then use **Check for Updates** in the app.
+- Generated and maintained by Hermes Agent ([Nous Research](https://nousresearch.com)).
+- Maintenance procedure: edit the module, increment `version` and the corresponding entry in the index, upload the files, purge the jsDelivr cache, then use **Check for Updates** in the app.
