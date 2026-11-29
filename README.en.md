@@ -15,6 +15,10 @@
   </a>
   <img src="https://img.shields.io/badge/module%20format-3.0.2-blue" alt="Module format 3.0.2">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
+  <img src="https://img.shields.io/badge/JSON-56%25-292929" alt="JSON">
+  <img src="https://img.shields.io/badge/Markdown-20%25-083fa1" alt="Markdown">
+  <img src="https://img.shields.io/badge/Python-20%25-3572A5" alt="Python">
+  <img src="https://img.shields.io/badge/YAML-2%25-cb171e" alt="YAML">
 </p>
 
 > This repository provides catalogue modules for [Yuedu (閱讀Pro)](https://github.com/CHANG-JUI-LIN/Yuedu-reader) and follows the module format defined by that project. The application itself — a native iOS reader built with SwiftUI and CoreText — is maintained in the upstream repository.
