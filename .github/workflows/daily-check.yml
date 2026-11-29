@@ -1,0 +1,55 @@
+name: 每日检查模块
+
+# 每天北京时间 06:00 跑一次，检查所有榜单还能不能从源站抓到数据。
+# 也可以在 Actions 页面手动点 “Run workflow”。
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: 抓取全部榜单
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 检查 30 个榜单
+        run: python scripts/check_modules.py
+
+      - name: 写运行摘要
+        if: always()
+        run: |
+          {
+            echo "## 检查结果"
+            echo ""
+            echo '```'
+            if [ -f check-report.txt ]; then cat check-report.txt; else echo "全部榜单正常"; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 出错就开 issue（同标题只留一个）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="模块自动检查失败：$(date -u +%F)"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "今天的检查仍然失败，详见 Actions 运行记录（run ${{ github.run_id }}）。"
+          elif [ -s check-report.txt ]; then
+            gh issue create --title "$title" --body-file check-report.txt
+          else
+            gh issue create --title "$title" --body "检查脚本异常退出，详见 Actions 运行记录（run ${{ github.run_id }}）。"
+          fi
