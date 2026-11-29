@@ -1,0 +1,308 @@
+{
+  "id": "daosearch.fanqie.rankings",
+  "title": "番茄榜单",
+  "description": "从 DaoSearch 的公开榜单读取书名、作者、封面和简介，无需登录。作品链接指向 DaoSearch 详情页（该站只有书目资料，没有正文）。分类筛选只有「番茄阅读榜」支持；推荐/新书/追更/书友/完本五个榜站在网站端只有一页，不能翻页。",
+  "site": "https://daosearch.io/fanqie/rankings?lang=zh",
+  "version": "1.2",
+  "hosts": [
+    "daosearch.io",
+    "p3-novel.byteimg.com"
+  ],
+  "rateLimit": "1/1000",
+  "modules": [
+    {
+      "id": "reading",
+      "title": "番茄阅读榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "0",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "0"
+            },
+            {
+              "title": "都市",
+              "value": "1"
+            },
+            {
+              "title": "现代言情",
+              "value": "3"
+            },
+            {
+              "title": "古代言情",
+              "value": "5"
+            },
+            {
+              "title": "玄幻",
+              "value": "7"
+            },
+            {
+              "title": "科幻末世",
+              "value": "8"
+            },
+            {
+              "title": "东方玄幻",
+              "value": "511"
+            },
+            {
+              "title": "奇幻仙侠",
+              "value": "259"
+            },
+            {
+              "title": "架空",
+              "value": "452"
+            },
+            {
+              "title": "穿越",
+              "value": "37"
+            },
+            {
+              "title": "系统",
+              "value": "19"
+            },
+            {
+              "title": "重生",
+              "value": "36"
+            },
+            {
+              "title": "打脸",
+              "value": "522"
+            },
+            {
+              "title": "衍生",
+              "value": "1079"
+            },
+            {
+              "title": "都市脑洞",
+              "value": "262"
+            },
+            {
+              "title": "玄幻脑洞",
+              "value": "257"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=reading&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "recommend",
+      "title": "番茄推荐榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+            "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=recommend&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "peak",
+      "title": "番茄巅峰榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=peak&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "darkhorse",
+      "title": "番茄黑马榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=darkhorse&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "newbook",
+      "title": "番茄新书榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+            "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=newbook&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "following",
+      "title": "番茄追更榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+            "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=following&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "friends",
+      "title": "番茄书友榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+            "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=friends&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "completed",
+      "title": "番茄完本榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+            "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=completed&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "gifts",
+      "title": "番茄礼物榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/fanqie/rankings?lang=zh&rank_type=gifts&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    }
+  ]
+}
