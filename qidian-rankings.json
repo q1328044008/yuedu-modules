@@ -1,0 +1,1343 @@
+{
+  "id": "daosearch.qidian.rankings",
+  "title": "起点榜单",
+  "description": "起点常规榜单来自 DaoSearch（男频、女频各用对应的分类筛选），百盟、千盟、十万均订、首订过万、月票第一等榜单来自书荒雷达（leida.lzys.cc）。均含书名、作者、封面、简介、分类，免登录浏览；只有书目资料，没有正文。注意：书荒雷达那五个榜的服务器本身不稳定，偶尔会超时返回空白，隔几秒重试即可。",
+  "site": "https://daosearch.io/qidian/rankings?lang=zh",
+  "version": "1.2",
+  "hosts": [
+    "daosearch.io",
+    "leida.lzys.cc",
+    "bookcover.yuewen.com"
+  ],
+  "rateLimit": "1/1000",
+  "modules": [
+    {
+      "id": "yuepiao",
+      "title": "起点男频月票榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=yuepiao&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "recom",
+      "title": "起点推荐榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=recom&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "collect",
+      "title": "起点收藏榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=collect&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "hotsales",
+      "title": "起点畅销榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=hotsales&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "readindex",
+      "title": "起点阅读指数榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=readindex&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "vipcollect",
+      "title": "起点VIP收藏榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=vipcollect&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "vipup",
+      "title": "起点更新榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+          "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "玄幻",
+              "value": "chn21"
+            },
+            {
+              "title": "奇幻",
+              "value": "chn1"
+            },
+            {
+              "title": "武侠",
+              "value": "chn2"
+            },
+            {
+              "title": "仙侠",
+              "value": "chn22"
+            },
+            {
+              "title": "都市",
+              "value": "chn4"
+            },
+            {
+              "title": "现实",
+              "value": "chn15"
+            },
+            {
+              "title": "军事",
+              "value": "chn6"
+            },
+            {
+              "title": "历史",
+              "value": "chn5"
+            },
+            {
+              "title": "游戏",
+              "value": "chn7"
+            },
+            {
+              "title": "体育",
+              "value": "chn8"
+            },
+            {
+              "title": "科幻",
+              "value": "chn9"
+            },
+            {
+              "title": "悬疑灵异",
+              "value": "chn10"
+            },
+            {
+              "title": "轻小说",
+              "value": "chn12"
+            },
+            {
+              "title": "诸天无限",
+              "value": "chn20109"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=vipup&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "pubnewbook",
+      "title": "起点公众作者新书榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=pubnewbook&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "newauthor",
+      "title": "起点新人作者新书榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=newauthor&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "newfans",
+      "title": "起点书友榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=newfans&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "mm_yuepiao",
+      "title": "起点女频月票榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+                    "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "古代言情",
+              "value": "chn80"
+            },
+            {
+              "title": "仙侠奇缘",
+              "value": "chn81"
+            },
+            {
+              "title": "现代言情",
+              "value": "chn82"
+            },
+            {
+              "title": "浪漫青春",
+              "value": "chn83"
+            },
+            {
+              "title": "玄幻言情",
+              "value": "chn84"
+            },
+            {
+              "title": "悬疑推理",
+              "value": "chn85"
+            },
+            {
+              "title": "科幻空间",
+              "value": "chn86"
+            },
+            {
+              "title": "游戏竞技",
+              "value": "chn88"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=mm_yuepiao&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "mm_recom",
+      "title": "起点女频推荐周榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+                    "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "古代言情",
+              "value": "chn80"
+            },
+            {
+              "title": "仙侠奇缘",
+              "value": "chn81"
+            },
+            {
+              "title": "现代言情",
+              "value": "chn82"
+            },
+            {
+              "title": "浪漫青春",
+              "value": "chn83"
+            },
+            {
+              "title": "玄幻言情",
+              "value": "chn84"
+            },
+            {
+              "title": "悬疑推理",
+              "value": "chn85"
+            },
+            {
+              "title": "科幻空间",
+              "value": "chn86"
+            },
+            {
+              "title": "游戏竞技",
+              "value": "chn88"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=mm_recom&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "mm_recom_month",
+      "title": "起点女频推荐月榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+                    "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "古代言情",
+              "value": "chn80"
+            },
+            {
+              "title": "仙侠奇缘",
+              "value": "chn81"
+            },
+            {
+              "title": "现代言情",
+              "value": "chn82"
+            },
+            {
+              "title": "浪漫青春",
+              "value": "chn83"
+            },
+            {
+              "title": "玄幻言情",
+              "value": "chn84"
+            },
+            {
+              "title": "悬疑推理",
+              "value": "chn85"
+            },
+            {
+              "title": "科幻空间",
+              "value": "chn86"
+            },
+            {
+              "title": "游戏竞技",
+              "value": "chn88"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=mm_recom_month&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "mm_recom_total",
+      "title": "起点女频推荐总榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+                    "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "古代言情",
+              "value": "chn80"
+            },
+            {
+              "title": "仙侠奇缘",
+              "value": "chn81"
+            },
+            {
+              "title": "现代言情",
+              "value": "chn82"
+            },
+            {
+              "title": "浪漫青春",
+              "value": "chn83"
+            },
+            {
+              "title": "玄幻言情",
+              "value": "chn84"
+            },
+            {
+              "title": "悬疑推理",
+              "value": "chn85"
+            },
+            {
+              "title": "科幻空间",
+              "value": "chn86"
+            },
+            {
+              "title": "游戏竞技",
+              "value": "chn88"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=mm_recom_total&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "mm_collect",
+      "title": "起点女频收藏榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+                    "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "古代言情",
+              "value": "chn80"
+            },
+            {
+              "title": "仙侠奇缘",
+              "value": "chn81"
+            },
+            {
+              "title": "现代言情",
+              "value": "chn82"
+            },
+            {
+              "title": "浪漫青春",
+              "value": "chn83"
+            },
+            {
+              "title": "玄幻言情",
+              "value": "chn84"
+            },
+            {
+              "title": "悬疑推理",
+              "value": "chn85"
+            },
+            {
+              "title": "科幻空间",
+              "value": "chn86"
+            },
+            {
+              "title": "游戏竞技",
+              "value": "chn88"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=mm_collect&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "mm_hotsales",
+      "title": "起点女频畅销榜",
+      "description": "DaoSearch 公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        },
+        {
+          "name": "channel",
+          "title": "分类",
+          "type": "enumeration",
+          "value": "overall",
+                    "enumOptions": [
+            {
+              "title": "全部",
+              "value": "overall"
+            },
+            {
+              "title": "古代言情",
+              "value": "chn80"
+            },
+            {
+              "title": "仙侠奇缘",
+              "value": "chn81"
+            },
+            {
+              "title": "现代言情",
+              "value": "chn82"
+            },
+            {
+              "title": "浪漫青春",
+              "value": "chn83"
+            },
+            {
+              "title": "玄幻言情",
+              "value": "chn84"
+            },
+            {
+              "title": "悬疑推理",
+              "value": "chn85"
+            },
+            {
+              "title": "科幻空间",
+              "value": "chn86"
+            },
+            {
+              "title": "游戏竞技",
+              "value": "chn88"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "url": "https://daosearch.io/qidian/rankings?lang=zh&rank_type=mm_hotsales&page={{page}}&channel={{channel}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:ol.rank-list > li.row-with-save",
+        "title": "@css:a.browse-row .chart-book strong@text",
+        "author": "@css:a.browse-row .chart-byline@text",
+        "cover": "@css:a.browse-row .chart-cover img@src",
+        "intro": "@css:a.browse-row .row-desc@text",
+        "url": "@css:a.browse-row@href",
+        "kind": "@css:a.browse-row .meta-genre@text"
+      }
+    },
+    {
+      "id": "baimeng",
+      "title": "起点百盟榜",
+      "description": "书荒雷达公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://leida.lzys.cc/qidian/rankings/?channel=overall&rank_type=baimeng&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:.book-results article.book-row",
+        "title": "@css:a.row-title@text",
+        "author": "@css:.book-meta a@text",
+        "cover": "@css:.book-cover img@src",
+        "intro": "@css:.row-summary@text",
+        "kind": "@css:.book-meta > span:nth-child(3)@text",
+        "url": "@css:a.row-title@href"
+      }
+    },
+    {
+      "id": "qianmeng",
+      "title": "起点千盟榜",
+      "description": "书荒雷达公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://leida.lzys.cc/qidian/rankings/?channel=overall&rank_type=qianmeng&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:.book-results article.book-row",
+        "title": "@css:a.row-title@text",
+        "author": "@css:.book-meta a@text",
+        "cover": "@css:.book-cover img@src",
+        "intro": "@css:.row-summary@text",
+        "kind": "@css:.book-meta > span:nth-child(3)@text",
+        "url": "@css:a.row-title@href"
+      }
+    },
+    {
+      "id": "shiwanjunding",
+      "title": "起点十万均订榜",
+      "description": "书荒雷达公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://leida.lzys.cc/qidian/rankings/?channel=overall&rank_type=shiwanjunding&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:.book-results article.book-row",
+        "title": "@css:a.row-title@text",
+        "author": "@css:.book-meta a@text",
+        "cover": "@css:.book-cover img@src",
+        "intro": "@css:.row-summary@text",
+        "kind": "@css:.book-meta > span:nth-child(3)@text",
+        "url": "@css:a.row-title@href"
+      }
+    },
+    {
+      "id": "shoudingguowan",
+      "title": "起点首订过万榜",
+      "description": "书荒雷达公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://leida.lzys.cc/qidian/rankings/?channel=overall&rank_type=shoudingguowan&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:.book-results article.book-row",
+        "title": "@css:a.row-title@text",
+        "author": "@css:.book-meta a@text",
+        "cover": "@css:.book-cover img@src",
+        "intro": "@css:.row-summary@text",
+        "kind": "@css:.book-meta > span:nth-child(3)@text",
+        "url": "@css:a.row-title@href"
+      }
+    },
+    {
+      "id": "yuepiaodiyi",
+      "title": "起点月票第一榜",
+      "description": "书荒雷达公开榜单",
+      "cacheDuration": 3600,
+      "params": [
+        {
+          "name": "page",
+          "type": "page"
+        }
+      ],
+      "request": {
+        "url": "https://leida.lzys.cc/qidian/rankings/?channel=overall&rank_type=yuepiaodiyi&page={{page}}",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "Accept-Language": "zh-CN,zh;q=0.9"
+        }
+      },
+      "list": {
+        "items": "@css:.book-results article.book-row",
+        "title": "@css:a.row-title@text",
+        "author": "@css:.book-meta a@text",
+        "cover": "@css:.book-cover img@src",
+        "intro": "@css:.row-summary@text",
+        "kind": "@css:.book-meta > span:nth-child(3)@text",
+        "url": "@css:a.row-title@href"
+      }
+    }
+  ]
+}
