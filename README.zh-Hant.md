@@ -15,10 +15,6 @@
   </a>
   <img src="https://img.shields.io/badge/%E6%A8%A1%E7%B5%84%E6%A0%BC%E5%BC%8F-3.0.2-blue" alt="模組格式 3.0.2">
   <img src="https://img.shields.io/badge/%E8%A8%B1%E5%8F%AF%E8%AD%89-MIT-green" alt="MIT 許可">
-  <img src="https://img.shields.io/badge/JSON-62%25-292929" alt="JSON">
-  <img src="https://img.shields.io/badge/Markdown-24%25-083fa1" alt="Markdown">
-  <img src="https://img.shields.io/badge/Python-10%25-3572A5" alt="Python">
-  <img src="https://img.shields.io/badge/YAML-2%25-cb171e" alt="YAML">
 </p>
 
 > 本倉庫為 [閱讀Pro（Yuedu-reader）](https://github.com/CHANG-JUI-LIN/Yuedu-reader) 提供目錄模組，遵循該專案定義的模組格式。應用本體（以 SwiftUI 與 CoreText 實作的 iOS 閱讀器）由上游倉庫維護。
