@@ -1,0 +1,21 @@
+{
+  "name": "阅读Pro 模块仓库（番茄 / 起点榜单）",
+  "modules": [
+    {
+      "id": "daosearch.fanqie.rankings",
+      "title": "番茄榜单",
+      "description": "DaoSearch 番茄 9 个榜单：阅读、推荐、巅峰、黑马、新书、追更、书友、完本、礼物。含分类筛选与翻页。",
+      "author": "自定义",
+      "version": "1.2",
+      "url": "fanqie-rankings.json"
+    },
+    {
+      "id": "daosearch.qidian.rankings",
+      "title": "起点榜单",
+      "description": "DaoSearch 起点 16 个榜 + 书荒雷达 5 个竞品榜（百盟/千盟/十万均订/首订过万/月票第一），男频女频分类分开。",
+      "author": "自定义",
+      "version": "1.2",
+      "url": "qidian-rankings.json"
+    }
+  ]
+}
