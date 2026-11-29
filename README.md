@@ -118,5 +118,3 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 **Hermes**（[Nous Research](https://nousresearch.com)），由 Hermes Agent 生成与维护。
 
 维护流程：修改模块 → 提高 `version` 并同步索引中的版本号 → 上传文件 → 清理 jsDelivr 缓存 → 在应用内执行「检查更新」。
-
-<!-- linguist-refresh -->
