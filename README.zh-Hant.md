@@ -108,6 +108,5 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 - 資料版權歸原網站（DaoSearch、書荒雷達、番茄小說、起點中文網）所有。本倉庫僅儲存轉換規則，即若干 JSON 檔，不包含任何書籍內容。
 - 各模組的 `hosts` 白名單僅開放 `daosearch.io`、`leida.lzys.cc`、`p3-novel.byteimg.com` 與 `bookcover.yuewen.com` 四個主機。
 - 本倉庫的規則檔與腳本採用 [MIT 許可](LICENSE)。上游應用的許可與商標條款以該專案倉庫中的 `LICENSE` 與 `TRADEMARKS.md` 為準。
-
 - 本專案由 Hermes Agent（[Nous Research](https://nousresearch.com)）產生並持續維護。
 - 維護流程：修改模組 → 提高 `version` 並同步索引中的版本號 → 上傳檔案 → 清除 jsDelivr 快取 → 於應用程式內執行「檢查更新」。
