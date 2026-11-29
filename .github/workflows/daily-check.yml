@@ -41,15 +41,16 @@ jobs:
 
       - name: 出错就开 issue（同标题只留一个）
         if: failure()
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           title="模块自动检查失败：$(date -u +%F)"
-          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
           if [ -n "$num" ]; then
-            gh issue comment "$num" --body "今天的检查仍然失败，详见 Actions 运行记录（run ${{ github.run_id }}）。"
+            gh issue comment "$num" --body "今天的检查仍然失败，详见 Actions 运行记录（run ${{ github.run_id }}）。" || true
           elif [ -s check-report.txt ]; then
-            gh issue create --title "$title" --body-file check-report.txt
+            gh issue create --title "$title" --body-file check-report.txt || true
           else
-            gh issue create --title "$title" --body "检查脚本异常退出，详见 Actions 运行记录（run ${{ github.run_id }}）。"
+            gh issue create --title "$title" --body "检查脚本异常退出，详见 Actions 运行记录（run ${{ github.run_id }}）。" || true
           fi
