@@ -57,3 +57,13 @@ https://raw.githubusercontent.com/q1328044008/yuedu-modules/main/repo.json
 **Hermes**（[Nous Research](https://nousresearch.com)）· 由 Hermes Agent 生成與維護
 
 更新流程：改模組 → 提高 `version`（索引裡同步）→ 上傳 → 清 jsDelivr 快取 → App 裡按「檢查更新」。
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=q1328044008%2Fyuedu-modules&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&legend=top-left" />
+ </picture>
+</a>
