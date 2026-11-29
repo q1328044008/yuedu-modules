@@ -111,7 +111,7 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 
 ## 作者
 
-**FENG**（[@q1328044008](https://github.com/q1328044008)）
+本人
 
 本專案由 Hermes Agent（[Nous Research](https://nousresearch.com)）產生並持續維護。
 
