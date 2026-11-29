@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Linguist refresh: see .gitattributes
 """每天跑一次：自检模块文件 + 实测源站还能不能抓到榜单。
 
 两件事分开算：
