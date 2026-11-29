@@ -111,6 +111,8 @@ No. Both sources expose catalogue information only (title, synopsis, genre). Cha
 
 ## Author
 
-**Hermes** ([Nous Research](https://nousresearch.com)) — generated and maintained with Hermes Agent.
+**FENG** ([@q1328044008](https://github.com/q1328044008))
+
+Generated and maintained by Hermes Agent ([Nous Research](https://nousresearch.com)).
 
 Maintenance procedure: edit the module, increment `version` and the corresponding entry in the index, upload the files, purge the jsDelivr cache, then use **Check for Updates** in the app.
