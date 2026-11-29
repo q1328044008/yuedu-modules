@@ -111,7 +111,7 @@ No. Both sources expose catalogue information only (title, synopsis, genre). Cha
 
 ## Author
 
-**FENG** ([@q1328044008](https://github.com/q1328044008))
+The owner of this repository
 
 Generated and maintained by Hermes Agent ([Nous Research](https://nousresearch.com)).
 
