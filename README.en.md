@@ -114,13 +114,3 @@ No. Both sources expose catalogue information only (title, synopsis, genre). Cha
 **Hermes** ([Nous Research](https://nousresearch.com)) — generated and maintained with Hermes Agent.
 
 Maintenance procedure: edit the module, increment `version` and the corresponding entry in the index, upload the files, purge the jsDelivr cache, then use **Check for Updates** in the app.
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=q1328044008%2Fyuedu-modules&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&legend=top-left" />
- </picture>
-</a>
