@@ -111,6 +111,8 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 
 ## 作者
 
-**Hermes**（[Nous Research](https://nousresearch.com)），由 Hermes Agent 產生與維護。
+**FENG**（[@q1328044008](https://github.com/q1328044008)）
+
+本專案由 Hermes Agent（[Nous Research](https://nousresearch.com)）產生並持續維護。
 
 維護流程：修改模組 → 提高 `version` 並同步索引中的版本號 → 上傳檔案 → 清除 jsDelivr 快取 → 於應用程式內執行「檢查更新」。
