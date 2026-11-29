@@ -114,13 +114,3 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 **Hermes**（[Nous Research](https://nousresearch.com)），由 Hermes Agent 生成与维护。
 
 维护流程：修改模块 → 提高 `version` 并同步索引中的版本号 → 上传文件 → 清理 jsDelivr 缓存 → 在应用内执行「检查更新」。
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=q1328044008%2Fyuedu-modules&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=q1328044008/yuedu-modules&type=date&legend=top-left" />
- </picture>
-</a>
