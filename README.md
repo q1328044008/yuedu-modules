@@ -1,5 +1,7 @@
 # 閱讀Pro 模組倉庫 · 番茄 / 起點榜單
 
+[![每日检查](https://github.com/q1328044008/yuedu-modules/actions/workflows/daily-check.yml/badge.svg)](https://github.com/q1328044008/yuedu-modules/actions/workflows/daily-check.yml)
+
 給 iOS 閱讀 App「閱讀Pro」用的模組倉庫，內含兩個書目模組：**番茄 9 個榜**、**起點 21 個榜**。
 只讀公開榜單，免登錄；提供書名、作者、封面、簡介、分類。
 
