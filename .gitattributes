@@ -1,6 +1,5 @@
-# 语言统计：让模块 JSON 与检查脚本都计入，把文档排除
-*.json linguist-language=JSON linguist-detectable=true
-scripts/*.py linguist-detectable=true linguist-vendored=false
-.github/workflows/*.yml linguist-detectable=true linguist-vendored=false
-*.md linguist-detectable=false
-*.svg linguist-detectable=false
+# 语言统计：所有文本文件都计入（含 JSON 这类 data、Markdown 这类 prose）
+* linguist-vendored=false
+* linguist-generated=false
+* linguist-documentation=false
+* linguist-detectable=true
