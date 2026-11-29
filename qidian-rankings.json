@@ -1,9 +1,10 @@
 {
   "id": "daosearch.qidian.rankings",
   "title": "起点榜单",
+  "author": "Hermes (Nous Research)",
   "description": "起点常规榜单来自 DaoSearch（男频、女频各用对应的分类筛选），百盟、千盟、十万均订、首订过万、月票第一等榜单来自书荒雷达（leida.lzys.cc）。均含书名、作者、封面、简介、分类，免登录浏览；只有书目资料，没有正文。注意：书荒雷达那五个榜的服务器本身不稳定，偶尔会超时返回空白，隔几秒重试即可。",
   "site": "https://daosearch.io/qidian/rankings?lang=zh",
-  "version": "1.3",
+  "version": "1.4",
   "hosts": [
     "daosearch.io",
     "leida.lzys.cc",
