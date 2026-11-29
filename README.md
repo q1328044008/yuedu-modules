@@ -52,6 +52,25 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 | `scripts/check_modules.py` | 每日自检脚本（GitHub Actions 会跑） |
 | `.github/workflows/daily-check.yml` | 每天 06:00 的自动检查 |
 
+## 常见问题
+
+<details>
+<summary>导入后显示已安装，但模块页没有「检查更新」？</summary>
+
+因为用「从文件」导入的模块不带订阅地址。把模块删掉，改用「从网址」+ 上面的订阅地址导入即可。
+</details>
+
+<details>
+<summary>榜单是空的 / 一直转圈？</summary>
+
+书荒雷达那 5 个榜的服务器不稳定，隔几秒重进；DaoSearch 的榜若长时间空白，可能是被 Cloudflare 拦了，换网络（如 Wi-Fi ↔ 流量）再试。
+</details>
+
+<details>
+<summary>能在这里直接看书吗？</summary>
+
+不能。这两个源只有书目资料（书名、简介、分类），正文需要另配其他书源。
+</details>
 ## 已知限制
 
 - 这两个站只有**书目数据**，没有正文。点进去看得到书名、简介、分类，但读不了书——正文需要另配其他书源。
