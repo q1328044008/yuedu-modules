@@ -1,5 +1,6 @@
-# 语言统计：所有文本文件都计入（含 JSON 这类 data、Markdown 这类 prose）
-* linguist-vendored=false
-* linguist-generated=false
-* linguist-documentation=false
-* linguist-detectable=true
+# 语言统计：主要文件类型都计入（Markdown 属于 prose，需要显式打开）
+*.json linguist-detectable=true
+*.py   linguist-detectable=true
+*.yml  linguist-detectable=true
+*.md   linguist-detectable=true
+*.svg  linguist-detectable=false
