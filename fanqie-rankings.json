@@ -3,7 +3,7 @@
   "title": "番茄榜单",
   "description": "从 DaoSearch 的公开榜单读取书名、作者、封面和简介，无需登录。作品链接指向 DaoSearch 详情页（该站只有书目资料，没有正文）。分类筛选只有「番茄阅读榜」支持；推荐/新书/追更/书友/完本五个榜站在网站端只有一页，不能翻页。",
   "site": "https://daosearch.io/fanqie/rankings?lang=zh",
-  "version": "1.2",
+  "version": "1.3",
   "hosts": [
     "daosearch.io",
     "p3-novel.byteimg.com"
