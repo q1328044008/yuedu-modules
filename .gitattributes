@@ -1,6 +1,6 @@
-# 语言统计：主要文件类型都计入（Markdown 属于 prose，需要显式打开）
-*.json linguist-detectable=true
-*.py   linguist-detectable=true
-*.yml  linguist-detectable=true
-*.md   linguist-detectable=true
+# 语言统计：尽量让 JSON / Python / YAML / Markdown 都出现在语言条里
+*.json linguist-language=JSON linguist-detectable=true
+*.py   linguist-language=Python linguist-detectable=true
+*.yml  linguist-language=YAML linguist-detectable=true linguist-vendored=false
+*.md   linguist-language=Markdown linguist-detectable=true linguist-documentation=false
 *.svg  linguist-detectable=false
