@@ -1,4 +1,6 @@
-# 让 GitHub 把模块 JSON 计入语言统计（默认 JSON 属于 data 类，会被忽略）
+# 语言统计：让模块 JSON 与检查脚本都计入，把文档排除
 *.json linguist-language=JSON linguist-detectable=true
-*.md   linguist-detectable=false
-*.svg  linguist-detectable=false
+scripts/*.py linguist-detectable=true linguist-vendored=false
+.github/workflows/*.yml linguist-detectable=true linguist-vendored=false
+*.md linguist-detectable=false
+*.svg linguist-detectable=false
