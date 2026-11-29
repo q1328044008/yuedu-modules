@@ -109,10 +109,5 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 - 各模块的 `hosts` 白名单仅开放 `daosearch.io`、`leida.lzys.cc`、`p3-novel.byteimg.com` 与 `bookcover.yuewen.com` 四个主机。
 - 本仓库的规则文件与脚本采用 [MIT 许可证](LICENSE)。上游应用的许可与商标条款以该项目仓库中的 `LICENSE` 与 `TRADEMARKS.md` 为准。
 
-## 作者
-
-本人
-
-本项目由 Hermes Agent（[Nous Research](https://nousresearch.com)）生成并持续维护。
-
-维护流程：修改模块 → 提高 `version` 并同步索引中的版本号 → 上传文件 → 清理 jsDelivr 缓存 → 在应用内执行「检查更新」。
+- 本项目由 Hermes Agent（[Nous Research](https://nousresearch.com)）生成并持续维护。
+- 维护流程：修改模块 → 提高 `version` 并同步索引中的版本号 → 上传文件 → 清理 jsDelivr 缓存 → 在应用内执行「检查更新」。
