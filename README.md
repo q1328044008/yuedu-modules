@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>阅读Pro 模块仓库</strong><br>
+  <strong>閲讀Pro 模块仓库</strong><br>
   番茄与起点榜单模块
 </p>
 
@@ -17,9 +17,9 @@
   <img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-green" alt="MIT 许可证">
 </p>
 
-> 本仓库为 [阅读Pro（Yuedu-reader）](https://github.com/CHANG-JUI-LIN/Yuedu-reader) 提供目录模块，遵循该项目定义的模块格式。应用本体（基于 SwiftUI 与 CoreText 的 iOS 阅读器）由上游仓库维护。
+> 本仓库为 [閲讀Pro（Yuedu-reader）](https://github.com/CHANG-JUI-LIN/Yuedu-reader) 提供目录模块，遵循该项目定义的模块格式。应用本体（基于 SwiftUI 与 CoreText 的 iOS 阅读器）由上游仓库维护。
 
-本仓库为 iOS 阅读应用「阅读Pro」提供两个目录模块：番茄榜单九项、起点榜单二十一项。所有榜单均为公开数据，无需登录；每条记录包含书名、作者、封面、简介与分类。
+本仓库为 iOS 阅读应用「閲讀Pro」提供两个目录模块：番茄榜单九项、起点榜单二十一项。所有榜单均为公开数据，无需登录；每条记录包含书名、作者、封面、简介与分类。
 
 ## 模块清单
 
@@ -47,7 +47,7 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 
 ## 使用
 
-1. 打开阅读Pro，依次进入 **资源库 ••• → 新增模块 → 从网址**。
+1. 打开閲讀Pro，依次进入 **资源库 ••• → 新增模块 → 从网址**。
 2. 粘贴上述订阅地址。
 3. 勾选需要安装的模块（番茄榜单、起点榜单，或两者）。
 4. 此后可在模块页使用 **检查更新** 获取新版本。
@@ -96,7 +96,7 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 - 榜单为请求时刻的排名快照，模块缓存一小时。
 - 定时检查运行于 GitHub 托管环境。DaoSearch 会拦截数据中心 IP，因此其中二十五个榜单仅执行结构校验。
 
-## 关于「阅读Pro」
+## 关于「閲讀Pro」
 
 - 应用仓库：[CHANG-JUI-LIN/Yuedu-reader](https://github.com/CHANG-JUI-LIN/Yuedu-reader)
 - 官方网站：[yuedureader.com](https://yuedureader.com)
