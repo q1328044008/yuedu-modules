@@ -1,0 +1,181 @@
+{
+  "id": "qidian-official-pure",
+  "title": "起点官方评论·纯官方版",
+  "description": "起点官方一手评论数据，零第三方服务器：段评数量气泡、神评论卡片、章末本章说、作者说，全部直连起点官方接口（argus 3DES 动态签名 + 起点 H5 搜索）。自动按书名+作者匹配正在读的书。不依赖任何自建/第三方服务。只读取公开评论，不登录。",
+  "author": "阅读",
+  "site": "https://www.qidian.com",
+  "version": "1.0.4",
+  "requiredVersion": "3.0.2",
+  "hosts": [
+    "druidv6.if.qidian.com",
+    "m.qidian.com",
+    "bookcover.yuewen.com",
+    "qidian.qpic.cn"
+  ],
+  "rateLimit": "2/1000",
+  "javascript": true,
+  "modules": [],
+  "search": {
+    "title": "起点搜索",
+    "request": {
+      "url": "https://m.qidian.com/webcommon/search/list?keyword={{keyword}}&page={{page}}&_csrfToken=x",
+      "method": "GET",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "script": "(function(){var t=java.randomUUID();var base='https://m.qidian.com/webcommon/search/list?keyword='+encodeURIComponent(String(values.keyword||''))+'&page='+String(values.page||1)+'&pageSize=20';request.url=base+'&_csrfToken='+t;request.method='GET';request.body=null;request.headers={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1','Referer':'https://m.qidian.com/soushu/','Accept':'application/json','Cookie':'_csrfToken='+t};return JSON.stringify(request);})()"
+    },
+    "params": [
+      {
+        "name": "page",
+        "type": "page",
+        "value": "1"
+      }
+    ],
+    "cacheDuration": 3600,
+    "list": {
+      "items": "$.data.bookInfo.records[*]",
+      "title": "$.bName",
+      "author": "$.bAuth",
+      "intro": "$.intro",
+      "kind": "$.cat",
+      "cover": "$.imgUrl##(.*)#https:$1",
+      "url": "$.bid##(.*)#https://m.qidian.com/book/$1",
+      "id": "$.bid"
+    }
+  },
+  "comments": {
+    "cacheDuration": 300,
+    "chapters": {
+      "request": {
+        "url": "https://druidv6.if.qidian.com/argus/api/v1/chapterlist/chapterlist?bookId={{id}}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  // ---- 起点官方 argus 3DES 签名（移植自书源 YuJianQDSign） ----\n  function des3(content, key, iv){\n    return java.aesEncodeToBase64String(content, key, 'DESede/CBC/PKCS5Padding', iv);\n  }\n  function padZero(n){ return n<10 ? '0'+n : ''+n; }\n  function now14(){\n    var d = new Date();\n    return ''+d.getFullYear()+padZero(d.getMonth()+1)+padZero(d.getDate())+padZero(d.getHours())+padZero(d.getMinutes())+padZero(d.getSeconds());\n  }\n  function randHex(n){ var s='',h='0123456789abcdef'; for(var i=0;i<n;i++) s+=h[Math.floor(Math.random()*16)]; return s; }\n  function randDigits(n){ var s=''; for(var i=0;i<n;i++) s+=Math.floor(Math.random()*10); return s; }\n  var pp=['realme','OPPO','Xiaomi','vivo','HUAWEI','samsung','Google','HONOR'];\n  var ppl=['RMX3366','PHY120','24030PN60C','V2324A','ALN-AL10','SM-S9280','Pixel 4 XL','MAA-AN10'];\n  var idx=Math.floor(Math.random()*pp.length);\n  var sj1=String(Math.floor(Math.random()*1001)+1000), sj2=ppl[idx], sj3=pp[idx];\n  var mac=randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+randDigits(6);\n  var qimei=now14()+mac;\n  var uid='0';\n  var t=String(Date.now());\n\n  // 从 request.url 的占位符或 values 取 bookId / chapterId / 额外参数\n  var bookId = String(values.id != null ? values.id : '');\n  var chapterId = String(values.chapterId != null ? values.chapterId : '');\n\n  // // extra: \n  var pArr = ['bookId='+encodeURIComponent(bookId)];\n  var sorted = pArr.slice().sort().join('&');\n  var md5p = java.md5Encode(sorted.toLowerCase());\n\n  var sKey='{1dYgqE)h9,R)hKqEcv4]k[h', sIv='01234567';\n  var signRaw='Rv1rPTnczce|'+t+'|'+uid+'|'+qimei+'||||'+md5p+'|f189adc92b816b3e9da29ea304d4a7e4';\n  var sign=des3(signRaw, sKey, sIv);\n  var iKey='0821CAAD409B84020821CAAD';\n  var iIv='\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000';\n  var infoRaw=qimei+'|7.9.378|1080|1184|1000009|10|1|'+sj2+'|1436|1000009|4|'+uid+'|'+t+'|1|'+qimei+'|||||0';\n  var info=des3(infoRaw, iKey, iIv);\n\n  request.url='https://druidv6.if.qidian.com/argus/api/v1/chapterlist/chapterlist?'+sorted;\n  request.headers={\n    'QDSign': sign,\n    'QDInfo': info,\n    'tstamp': t,\n    'User-Agent': 'Mozilla/mobile QDReaderAndroid/7.9.378/1436/1000009/'+sj3,\n    'Accept': 'application/json'\n  };\n  return JSON.stringify(request);\n})()\n"
+      },
+      "cacheDuration": 86400,
+      "list": {
+        "items": "$.Data.Chapters[*]",
+        "id": "$.C",
+        "title": "$.N"
+      }
+    },
+    "chapter": {
+      "request": {
+        "url": "https://m.qidian.com/webcommon/chapterreview/reviewlist4m?bookId={{id}}&chapterId={{chapterId}}&paragraphId=-1&page={{page}}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  // 起点官方 M 站本章说接口 reviewlist4m，paragraphId=-1 表示本章说\n  // csrfToken 用随机 UUID（与 search/段评块一致），URL 与 Cookie 同名即可通过，无需登录\n  var t = java.randomUUID();\n  var bookId    = String(values.id          != null ? values.id          : '');\n  var chapterId = String(values.chapterId   != null ? values.chapterId   : '');\n  var page      = String(values.page        != null ? values.page        : '1');\n  if (!page || page === '0') page = '1';\n  request.url = 'https://m.qidian.com/webcommon/chapterreview/reviewlist4m'\n    + '?bookId=' + encodeURIComponent(bookId)\n    + '&chapterId=' + encodeURIComponent(chapterId)\n    + '&paragraphId=-1'\n    + '&page=' + encodeURIComponent(page)\n    + '&pageSize=100'\n    + '&_csrfToken=' + t;\n  request.method = 'GET';\n  request.body = null;\n  request.headers = {\n    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',\n    'Referer': 'https://m.qidian.com/',\n    'Accept': 'application/json, text/plain, */*',\n    'Cookie': '_csrfToken=' + t\n  };\n  return JSON.stringify(request);\n})()"
+      },
+      "cacheDuration": 300,
+      "list": {
+        "items": "@js:(function(){\n  function fmtDate(ms){\n    ms = parseInt(ms, 10);\n    if (isNaN(ms) || ms <= 0) return '';\n    var d = new Date(ms);\n    function p(n){ return n < 10 ? '0' + n : '' + n; }\n    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());\n  }\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  var data = (raw && raw.data) || {};\n  var L = data.list || [];\n  var out = [];\n  for (var i = 0; i < L.length; i++) {\n    var c = L[i] || {};\n    var txt = String(c.content || '')\n      \n      .replace(/\\r?\\n+/g, ' ')\n      .trim();\n    if (!txt) continue;\n    out.push({\n      content: txt,\n      author: String(c.nickName || '书友'),\n      likes: String(c.likeCount || 0),\n      date: fmtDate(c.createTime != null ? c.createTime : c.timestamp),\n      avatarUrl:String(c.avatar||''),\n      imageUrl:(c.imagePre?JSON.stringify([c.imagePre]):'[]')\n      });\n  }\n  return JSON.stringify(out);\n})()",
+        "text": "$.content",
+        "author": "$.author",
+        "likes": "$.likes",
+        "date": "$.date",
+        "avatar": "$.avatarUrl",
+        "images": "$.imageUrl"
+      },
+      "total": "@js:(function(){\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  return String(((raw && raw.data) || {}).total || 0);\n})()"
+    },
+    "paragraph": {
+      "request": {
+        "url": "https://m.qidian.com/webcommon/chapterreview/reviewlist4m?bookId={{id}}&chapterId={{chapterId}}&paragraphId={{paragraphId}}&page={{page}}&pageSize=100",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  // 纯起点官方 M 站段评列表接口：reviewlist4m\n  // csrfToken 用随机 UUID（与 search 块一致），URL 参数与 Cookie 同名即可通过，无需登录\n  var t = java.randomUUID();\n  var bookId    = String(values.id          != null ? values.id          : '');\n  var chapterId = String(values.chapterId   != null ? values.chapterId   : '');\n  var paragraphId = String(values.paragraphId != null ? values.paragraphId : '');\n  var page      = String(values.page        != null ? values.page        : '1');\n  if (!page || page === '0') page = '1';\n  request.url = 'https://m.qidian.com/webcommon/chapterreview/reviewlist4m'\n    + '?bookId=' + encodeURIComponent(bookId)\n    + '&chapterId=' + encodeURIComponent(chapterId)\n    + '&paragraphId=' + encodeURIComponent(paragraphId)\n    + '&page=' + encodeURIComponent(page)\n    + '&pageSize=100'\n    + '&_csrfToken=' + t;\n  request.method = 'GET';\n  request.body = null;\n  request.headers = {\n    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',\n    'Referer': 'https://m.qidian.com/',\n    'Accept': 'application/json, text/plain, */*',\n    'Cookie': '_csrfToken=' + t\n  };\n  return JSON.stringify(request);\n})()"
+      },
+      "cacheDuration": 300,
+      "list": {
+        "items": "@js:(function(){\n  function fmtDate(ms){\n    ms = parseInt(ms, 10);\n    if (isNaN(ms) || ms <= 0) return '';\n    var d = new Date(ms);\n    function p(n){ return n < 10 ? '0' + n : '' + n; }\n    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());\n  }\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  var data = (raw && raw.data) || {};\n  var L = data.list || [];\n  var out = [];\n  for (var i = 0; i < L.length; i++) {\n    var c = L[i] || {};\n    var txt = String(c.content || '')\n      \n      .replace(/\\r?\\n+/g, ' ')\n      .trim();\n    if (!txt) continue;\n    out.push({\n      content: txt,\n      author: String(c.nickName || '书友'),\n      likes: String(c.likeCount || 0),\n      date: fmtDate(c.createTime != null ? c.createTime : c.timestamp),\n      avatarUrl:String(c.avatar||''),\n      imageUrl:(c.imagePre?JSON.stringify([c.imagePre]):'[]')\n      });\n  }\n  return JSON.stringify(out);\n})()",
+        "text": "$.content",
+        "author": "$.author",
+        "likes": "$.likes",
+        "date": "$.date",
+        "avatar": "$.avatarUrl",
+        "images": "$.imageUrl"
+      },
+      "total": "@js:(function(){\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  return String(((raw && raw.data) || {}).total || 0);\n})()"
+    },
+    "counts": {
+      "request": {
+        "url": "https://druidv6.if.qidian.com/argus/api/v1/chapterreview/getchapterrepagesummary?chapterId={{chapterId}}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  // ---- 起点官方 argus 3DES 签名（移植自书源 YuJianQDSign） ----\n  function des3(content, key, iv){\n    return java.aesEncodeToBase64String(content, key, 'DESede/CBC/PKCS5Padding', iv);\n  }\n  function padZero(n){ return n<10 ? '0'+n : ''+n; }\n  function now14(){\n    var d = new Date();\n    return ''+d.getFullYear()+padZero(d.getMonth()+1)+padZero(d.getDate())+padZero(d.getHours())+padZero(d.getMinutes())+padZero(d.getSeconds());\n  }\n  function randHex(n){ var s='',h='0123456789abcdef'; for(var i=0;i<n;i++) s+=h[Math.floor(Math.random()*16)]; return s; }\n  function randDigits(n){ var s=''; for(var i=0;i<n;i++) s+=Math.floor(Math.random()*10); return s; }\n  var pp=['realme','OPPO','Xiaomi','vivo','HUAWEI','samsung','Google','HONOR'];\n  var ppl=['RMX3366','PHY120','24030PN60C','V2324A','ALN-AL10','SM-S9280','Pixel 4 XL','MAA-AN10'];\n  var idx=Math.floor(Math.random()*pp.length);\n  var sj1=String(Math.floor(Math.random()*1001)+1000), sj2=ppl[idx], sj3=pp[idx];\n  var mac=randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+randDigits(6);\n  var qimei=now14()+mac;\n  var uid='0';\n  var t=String(Date.now());\n\n  // 从 request.url 的占位符或 values 取 bookId / chapterId / 额外参数\n  var bookId = String(values.id != null ? values.id : '');\n  var chapterId = String(values.chapterId != null ? values.chapterId : '');\n\n  // // extra: useImei=0, strategy=3\n  var pArr = ['bookId='+encodeURIComponent(bookId), 'chapterId='+encodeURIComponent(chapterId), 'useImei=0', 'strategy=3'];\n  var sorted = pArr.slice().sort().join('&');\n  var md5p = java.md5Encode(sorted.toLowerCase());\n\n  var sKey='{1dYgqE)h9,R)hKqEcv4]k[h', sIv='01234567';\n  var signRaw='Rv1rPTnczce|'+t+'|'+uid+'|'+qimei+'||||'+md5p+'|f189adc92b816b3e9da29ea304d4a7e4';\n  var sign=des3(signRaw, sKey, sIv);\n  var iKey='0821CAAD409B84020821CAAD';\n  var iIv='\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000';\n  var infoRaw=qimei+'|7.9.378|1080|1184|1000009|10|1|'+sj2+'|1436|1000009|4|'+uid+'|'+t+'|1|'+qimei+'|||||0';\n  var info=des3(infoRaw, iKey, iIv);\n\n  request.url='https://druidv6.if.qidian.com/argus/api/v1/chapterreview/getchapterrepagesummary?'+sorted;\n  request.headers={\n    'QDSign': sign,\n    'QDInfo': info,\n    'tstamp': t,\n    'User-Agent': 'Mozilla/mobile QDReaderAndroid/7.9.378/1436/1000009/'+sj3,\n    'Accept': 'application/json'\n  };\n  return JSON.stringify(request);\n})()\n"
+      },
+      "cacheDuration": 300,
+      "list": {
+        "items": "@js:(function(){\n  function num(v){ var n=parseInt(v,10); return isNaN(n)?0:n; }\n  function clean(s){\n    return String(s||'').replace(/\\u3000/g,'')\n      .replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ')\n      .replace(/[\\r\\n\\t]+/g,' ').replace(/\\s+/g,' ').trim();\n  }\n  var merged = typeof result === 'string' ? JSON.parse(result) : result;\n  var argus = merged && merged.counts;\n  argus = typeof argus === 'string' ? JSON.parse(argus) : argus;\n  var body = merged && merged.body;\n  body = typeof body === 'string' ? JSON.parse(body) : body;\n\n  // 正文按 <p> 拆段，ParagraphId(1..N) 一一对应；quote 取段首文字供本地书文本匹配\n  var texts = [];\n  var ci = ((body && body.data) || {}).chapterInfo || {};\n  var content = String(ci.content || '');\n  var parts = content.split(/<p\\s*\\/?>/i);\n  for (var i=0;i<parts.length;i++){\n    var t = clean(parts[i]);\n    if (t) texts.push(t);\n  }\n\n  var d = (argus && argus.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var out = [];\n  for (var i=0;i<L.length;i++){\n    var row = L[i] || {};\n    var pid = num(row.ParagraphId);\n    var cnt = num(row.CommentCount);\n    if (pid < 1 || cnt <= 0) continue;   // -1 是章末本章说；cnt<=0 不出气泡\n    var quote = texts[pid-1] || '';\n    if (quote.length > 40) quote = quote.slice(0,40);\n    if (quote.length < 4) quote = '';     // 太短无法文本匹配，退回 index\n    out.push({ count:String(cnt), index:String(pid), id:String(pid), quote:quote });\n  }\n  return JSON.stringify(out);\n})()",
+        "count": "$.count",
+        "index": "$.index",
+        "id": "$.id",
+        "quote": "$.quote"
+      },
+      "paragraphCount": "@js:(function(){\n  function num(v){ var n=parseInt(v,10); return isNaN(n)?0:n; }\n  var merged = typeof result === 'string' ? JSON.parse(result) : result;\n  var argus = merged && merged.counts;\n  argus = typeof argus === 'string' ? JSON.parse(argus) : argus;\n  var d = (argus && argus.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var mx = 0;\n  for (var i=0;i<L.length;i++){ var p=num((L[i]||{}).ParagraphId); if(p>mx)mx=p; }\n  return String(mx);\n})()",
+      "bodyRequest": {
+        "url": "https://druidv6.if.qidian.com/argus/api/v1/chapter/getMChapterInfo?bookId={{id}}&chapterId={{chapterId}}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  var t=java.randomUUID();\n  var bookId=String(values.id!=null?values.id:'');\n  var chapterId=String(values.chapterId!=null?values.chapterId:'');\n  request.url='https://m.qidian.com/webcommon/chapter/getMChapterInfo'\n    +'?bookId='+encodeURIComponent(bookId)\n    +'&chapterId='+encodeURIComponent(chapterId)\n    +'&_csrfToken='+t;\n  request.method='GET'; request.body=null;\n  request.headers={\n    'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',\n    'Referer':'https://m.qidian.com/',\n    'Accept':'application/json, text/plain, */*',\n    'Cookie':'_csrfToken='+t\n  };\n  return JSON.stringify(request);\n})()"
+      }
+    },
+    "hot": {
+      "request": {
+        "url": "https://druidv6.if.qidian.com/argus/api/v1/chapterreview/getchapterrepagesummary?chapterId={{chapterId}}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  // ---- 起点官方 argus 3DES 签名（移植自书源 YuJianQDSign） ----\n  function des3(content, key, iv){\n    return java.aesEncodeToBase64String(content, key, 'DESede/CBC/PKCS5Padding', iv);\n  }\n  function padZero(n){ return n<10 ? '0'+n : ''+n; }\n  function now14(){\n    var d = new Date();\n    return ''+d.getFullYear()+padZero(d.getMonth()+1)+padZero(d.getDate())+padZero(d.getHours())+padZero(d.getMinutes())+padZero(d.getSeconds());\n  }\n  function randHex(n){ var s='',h='0123456789abcdef'; for(var i=0;i<n;i++) s+=h[Math.floor(Math.random()*16)]; return s; }\n  function randDigits(n){ var s=''; for(var i=0;i<n;i++) s+=Math.floor(Math.random()*10); return s; }\n  var pp=['realme','OPPO','Xiaomi','vivo','HUAWEI','samsung','Google','HONOR'];\n  var ppl=['RMX3366','PHY120','24030PN60C','V2324A','ALN-AL10','SM-S9280','Pixel 4 XL','MAA-AN10'];\n  var idx=Math.floor(Math.random()*pp.length);\n  var sj1=String(Math.floor(Math.random()*1001)+1000), sj2=ppl[idx], sj3=pp[idx];\n  var mac=randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+randDigits(6);\n  var qimei=now14()+mac;\n  var uid='0';\n  var t=String(Date.now());\n\n  // 从 request.url 的占位符或 values 取 bookId / chapterId / 额外参数\n  var bookId = String(values.id != null ? values.id : '');\n  var chapterId = String(values.chapterId != null ? values.chapterId : '');\n\n  // // extra: useImei=0, strategy=3\n  var pArr = ['bookId='+encodeURIComponent(bookId), 'chapterId='+encodeURIComponent(chapterId), 'useImei=0', 'strategy=3'];\n  var sorted = pArr.slice().sort().join('&');\n  var md5p = java.md5Encode(sorted.toLowerCase());\n\n  var sKey='{1dYgqE)h9,R)hKqEcv4]k[h', sIv='01234567';\n  var signRaw='Rv1rPTnczce|'+t+'|'+uid+'|'+qimei+'||||'+md5p+'|f189adc92b816b3e9da29ea304d4a7e4';\n  var sign=des3(signRaw, sKey, sIv);\n  var iKey='0821CAAD409B84020821CAAD';\n  var iIv='\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000';\n  var infoRaw=qimei+'|7.9.378|1080|1184|1000009|10|1|'+sj2+'|1436|1000009|4|'+uid+'|'+t+'|1|'+qimei+'|||||0';\n  var info=des3(infoRaw, iKey, iIv);\n\n  request.url='https://druidv6.if.qidian.com/argus/api/v1/chapterreview/getchapterrepagesummary?'+sorted;\n  request.headers={\n    'QDSign': sign,\n    'QDInfo': info,\n    'tstamp': t,\n    'User-Agent': 'Mozilla/mobile QDReaderAndroid/7.9.378/1436/1000009/'+sj3,\n    'Accept': 'application/json'\n  };\n  return JSON.stringify(request);\n})()\n"
+      },
+      "cacheDuration": 300,
+      "list": {
+        "items": "@js:(function(){var raw=typeof result==='string'?JSON.parse(result):result;var d=(raw&&raw.Data)||{};var R=d.Reviews||[];var out=[];for(var i=0;i<R.length;i++){var r=R[i]||{};var pid=parseInt(r.ParagraphId,10);if(isNaN(pid)||pid<1)continue;var txt=String(r.Content||'').replace(/[\\[]fn=\\d+[\\]]/g,'').trim();if(!txt)continue;out.push({content:txt,nickname:'',likeCount:'0',quote:'',paragraphId:String(pid)});}return JSON.stringify(out);})()",
+        "text": "$.content",
+        "author": "$.nickname",
+        "likes": "$.likeCount",
+        "quote": "$.quote",
+        "index": "$.paragraphId",
+        "id": "$.paragraphId"
+      },
+      "paragraphCount": "@js:(function(){var raw=typeof result==='string'?JSON.parse(result):result;var d=(raw&&raw.Data)||{};var L=(d.Getparagraphscommentcounts||{}).DataList||[];var mx=0;for(var i=0;i<L.length;i++){var p=parseInt((L[i]||{}).ParagraphId,10);if(!isNaN(p)&&p>mx)mx=p;}return String(mx);})()"
+    },
+    "authorSay": {
+      "request": {
+        "url": "https://druidv6.if.qidian.com/argus/api/v1/assembly/getchapteractivity?chapterId={{chapterId}}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "script": "(function(){\n  // ---- 起点官方 argus 3DES 签名（移植自书源 YuJianQDSign） ----\n  function des3(content, key, iv){\n    return java.aesEncodeToBase64String(content, key, 'DESede/CBC/PKCS5Padding', iv);\n  }\n  function padZero(n){ return n<10 ? '0'+n : ''+n; }\n  function now14(){\n    var d = new Date();\n    return ''+d.getFullYear()+padZero(d.getMonth()+1)+padZero(d.getDate())+padZero(d.getHours())+padZero(d.getMinutes())+padZero(d.getSeconds());\n  }\n  function randHex(n){ var s='',h='0123456789abcdef'; for(var i=0;i<n;i++) s+=h[Math.floor(Math.random()*16)]; return s; }\n  function randDigits(n){ var s=''; for(var i=0;i<n;i++) s+=Math.floor(Math.random()*10); return s; }\n  var pp=['realme','OPPO','Xiaomi','vivo','HUAWEI','samsung','Google','HONOR'];\n  var ppl=['RMX3366','PHY120','24030PN60C','V2324A','ALN-AL10','SM-S9280','Pixel 4 XL','MAA-AN10'];\n  var idx=Math.floor(Math.random()*pp.length);\n  var sj1=String(Math.floor(Math.random()*1001)+1000), sj2=ppl[idx], sj3=pp[idx];\n  var mac=randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+':'+randHex(2)+randDigits(6);\n  var qimei=now14()+mac;\n  var uid='0';\n  var t=String(Date.now());\n\n  // 从 request.url 的占位符或 values 取 bookId / chapterId / 额外参数\n  var bookId = String(values.id != null ? values.id : '');\n  var chapterId = String(values.chapterId != null ? values.chapterId : '');\n\n  // // extra: \n  var pArr = ['bookId='+encodeURIComponent(bookId), 'chapterId='+encodeURIComponent(chapterId)];\n  var sorted = pArr.slice().sort().join('&');\n  var md5p = java.md5Encode(sorted.toLowerCase());\n\n  var sKey='{1dYgqE)h9,R)hKqEcv4]k[h', sIv='01234567';\n  var signRaw='Rv1rPTnczce|'+t+'|'+uid+'|'+qimei+'||||'+md5p+'|f189adc92b816b3e9da29ea304d4a7e4';\n  var sign=des3(signRaw, sKey, sIv);\n  var iKey='0821CAAD409B84020821CAAD';\n  var iIv='\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000';\n  var infoRaw=qimei+'|7.9.378|1080|1184|1000009|10|1|'+sj2+'|1436|1000009|4|'+uid+'|'+t+'|1|'+qimei+'|||||0';\n  var info=des3(infoRaw, iKey, iIv);\n\n  request.url='https://druidv6.if.qidian.com/argus/api/v1/assembly/getchapteractivity?'+sorted;\n  request.headers={\n    'QDSign': sign,\n    'QDInfo': info,\n    'tstamp': t,\n    'User-Agent': 'Mozilla/mobile QDReaderAndroid/7.9.378/1436/1000009/'+sj3,\n    'Accept': 'application/json'\n  };\n  return JSON.stringify(request);\n})()\n"
+      },
+      "cacheDuration": 600,
+      "text": "@js:(function(){var raw=typeof result==='string'?JSON.parse(result):result;var d=(raw&&raw.Data)||{};var a=d.Getchapteractivity||{};return String(a.AuthorComments||'');})()",
+      "author": "@js:(function(){var raw=typeof result==='string'?JSON.parse(result):result;var d=(raw&&raw.Data)||{};var a=d.Getchapteractivity||{};return String(a.AuthorName||'');})()"
+    }
+  },
+  "globalParams": [
+    {
+      "name": "hotSwitch",
+      "title": "热评开关",
+      "type": "input",
+      "value": "1",
+      "description": "热评开关：1 开启神评论卡片，0 关闭（只影响热评，不影响段评数字和本章说）。"
+    }
+  ],
+  "localizations": {
+    "zh-Hans": {
+      "title": "起点官方评论·纯官方版",
+      "description": "纯起点官方接口：段评气泡、神评、章末本章说、作者说，自动匹配书名作者，零第三方服务器。"
+    },
+    "en": {
+      "title": "Qidian Official Comments",
+      "description": "First-party comment data from Qidian's official API: paragraph counts, god comments, chapter-end notes and author's words."
+    }
+  }
+}
