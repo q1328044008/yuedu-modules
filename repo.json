@@ -1,5 +1,5 @@
 {
-  "name": "阅读Pro 模块仓库（番茄 / 起点榜单）",
+  "name": "阅读Pro 模块仓库（番茄 / 起点榜单与评论模块）",
   "modules": [
     {
       "id": "daosearch.fanqie.rankings",
@@ -16,6 +16,30 @@
       "author": "Hermes (Nous Research)",
       "version": "1.4",
       "url": "qidian-rankings.json"
+    },
+    {
+      "id": "qidian-official-pure",
+      "title": "起点官方评论·纯官方版",
+      "description": "直连起点官方接口：段评数量气泡、神评论卡片、章末本章说、作者说，按书名与作者自动匹配书架上的书。",
+      "author": "阅读",
+      "version": "1.0.4",
+      "url": "qidian-official-pure.json"
+    },
+    {
+      "id": "qidian-readers-circle",
+      "title": "起点 · 书友圈评论",
+      "description": "起点书友圈的读者讨论帖，显示在作品详情页；按书名与作者自动匹配。",
+      "author": "阅读",
+      "version": "1.0.1",
+      "url": "qidian-readers-circle.json"
+    },
+    {
+      "id": "qidian-role-cards",
+      "title": "起点角色卡·免登录",
+      "description": "起点人气角色卡：头像、身份、人气与标签，以评论卡片显示在作品详情，附作者卡与本书档案。",
+      "author": "阅读",
+      "version": "1.2.1",
+      "url": "qidian-role-cards.json"
     }
   ]
 }
