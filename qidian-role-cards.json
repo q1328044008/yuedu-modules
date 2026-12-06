@@ -2,9 +2,9 @@
   "id": "qidian-role-cards",
   "title": "起点角色卡·免登录",
   "description": "按书名+作者匹配任意书，抓起点 H5 人气角色（头像/身份/人气/标签），以读者评论卡片显示在作品详情。零 token、零签名、H5 公开数据。",
-  "author": "阅读",
+  "author": "Hermes (Nous Research)",
   "site": "https://m.qidian.com",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "requiredVersion": "3.0.2",
   "hosts": [
     "m.qidian.com",
