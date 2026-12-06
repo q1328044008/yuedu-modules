@@ -1,0 +1,79 @@
+{
+  "id": "qidian-role-cards",
+  "title": "起点角色卡·免登录",
+  "description": "按书名+作者匹配任意书，抓起点 H5 人气角色（头像/身份/人气/标签），以读者评论卡片显示在作品详情。零 token、零签名、H5 公开数据。",
+  "author": "阅读",
+  "site": "https://m.qidian.com",
+  "version": "1.2.1",
+  "requiredVersion": "3.0.2",
+  "hosts": [
+    "m.qidian.com",
+    "qidian.qpic.cn",
+    "bookcover.yuewen.com",
+    "ccstatic-1252317822.file.myqcloud.com",
+    "ccportrait.yuewen.com"
+  ],
+  "rateLimit": "2/1000",
+  "javascript": true,
+  "modules": [],
+  "search": {
+    "title": "起点搜索",
+    "request": {
+      "url": "https://m.qidian.com/webcommon/search/list?keyword={{keyword}}&page={{page}}&_csrfToken=x",
+      "method": "GET",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "script": "(function(){var t=java.randomUUID();var base='https://m.qidian.com/webcommon/search/list?keyword='+encodeURIComponent(String(values.keyword||''))+'&page='+String(values.page||1)+'&pageSize=20';request.url=base+'&_csrfToken='+t;request.method='GET';request.body=null;request.headers={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1','Referer':'https://m.qidian.com/soushu/','Accept':'application/json','Cookie':'_csrfToken='+t};return JSON.stringify(request);})()"
+    },
+    "params": [
+      {
+        "name": "page",
+        "type": "page",
+        "value": "1"
+      }
+    ],
+    "cacheDuration": 3600,
+    "list": {
+      "items": "$.data.bookInfo.records[*]",
+      "title": "$.bName",
+      "author": "$.bAuth",
+      "intro": "$.intro",
+      "kind": "$.cat",
+      "cover": "$.imgUrl##^(//.*)$##https:$1",
+      "url": "$.bid##^(\\d+)$##https://m.qidian.com/book/$1",
+      "id": "$.bid"
+    }
+  },
+  "reviews": {
+    "request": {
+      "url": "https://m.qidian.com/book/{{id}}/",
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 12; BVL-AN16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Mobile Safari/537.36",
+        "Accept-Language": "zh-CN,zh;q=0.9"
+      }
+    },
+    "cacheDuration": 86400,
+    "list": {
+      "items": "@js:(function(){\n  var html = String(result || '');\n  var m = html.match(/vite-plugin-ssr_pageContext\" type=\"application\\/json\">([\\s\\S]*?)<\\/script>/);\n  if (!m) return '[]';\n  var pc = {};\n  try { pc = (JSON.parse(m[1]) || {}).pageContext || {}; } catch (e) { return '[]'; }\n  var pd = ((pc.pageProps || {}).pageData) || {};\n  var roles = (((pd.bookExtra || {}).roleList) || []);\n  var out = [];\n  for (var i = 0; i < roles.length; i++) {\n    var r = roles[i] || {};\n    var name = String(r.roleName || '').trim();\n    if (!name) continue;\n    var pos = String(r.position || '').trim();\n    var likes = Number(r.likes || 0);\n    var tags = ((r.tagList || []).map(function(t){ return String((t||{}).tagName||''); }).filter(Boolean)).slice(0,3);\n    var head = String(r.roleHeadIcon || '');\n    if (head.indexOf('//') === 0) head = 'https:' + head;\n    var body = (pos ? ('【' + pos + '】') : '') + tags.join(' · ');\n    out.push({ name: name, text: body || name, likes: String(likes), avatar: head });\n  }\n  return JSON.stringify(out);\n})()",
+      "text": "$.text",
+      "title": "$.name",
+      "author": "$.name",
+      "likes": "$.likes",
+      "avatar": "$.avatar"
+    }
+  },
+  "detail": {
+    "request": {
+      "url": "{{url}}",
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 12; BVL-AN16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Mobile Safari/537.36",
+        "Accept-Language": "zh-CN,zh;q=0.9"
+      }
+    },
+    "intro": "@js:(function(){\n  var html=String(result||'');\n  var m=html.match(/vite-plugin-ssr_pageContext\" type=\"application\\/json\">([\\s\\S]*?)<\\/script>/);\n  if(!m) return String(values&&values.intro||'');\n  var pd={};\n  try{ pd=(((JSON.parse(m[1])||{}).pageContext||{}).pageProps||{}).pageData||{}; }catch(e){}\n  function esc(s){s=(s==null)?'':String(s);return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}\n  function num(n){n=Number(n||0);if(!isFinite(n))return '0';if(n>=1e8)return (n/1e8).toFixed(1).replace(/\\.0$/,'')+'亿';if(n>=1e4)return (n/1e4).toFixed(1).replace(/\\.0$/,'')+'万';return String(n)}\n  function img(u){u=String(u||'').trim();if(u.indexOf('//')===0)u='https:'+u;return u}\n  var ai=pd.authorInfo||{}, be=pd.bookExtra||{}, bi=pd.bookInfo||{};\n  var bookName=String(bi.bookName||'').trim();\n  // —— 作者卡（绿色）——\n  var auName=String(ai.authorName||ai.authorNickName||ai.name||'').trim();\n  var auLevel=String(ai.authorLevel||ai.level||'').trim();\n  var auRank=String(ai.rank||'').trim();\n  var auAvatar=img(ai.avatar||'');\n  var auDesc=String(ai.desc||'').trim();\n  if(!auDesc){\n    var bits=[]; if(auRank)bits.push(auRank+'作家');\n    bits.push((auLevel?('Lv'+auLevel):'阅文集团')+'作家');\n    auDesc='现为'+bits.join('')+'，著有《'+(bookName||'')+'》作品';\n  }\n  var auHead=auAvatar?('<img class=\"aav\" referrerpolicy=\"no-referrer\" src=\"'+esc(auAvatar)+'\">'):'<div class=\"aav ph\">✦</div>';\n  var lv=auLevel?('<span class=\"lv\">Lv'+esc(auLevel)+'</span>'):'';\n  var authorCard='<div class=\"acard\">'+auHead+'<div class=\"ainfo\"><div class=\"an\">'+esc(auName||'')+' '+lv+'</div>'\n    +'<div class=\"ad\">'+esc(auDesc)+'</div><div class=\"ab\">'+esc(bookName)+'</div></div></div>';\n  // —— 本书档案（修复起点简介自带的 <br> 标签被二次转义）——\n  var bookDesc=String(bi.desc||bi.intro||bi.description||'').trim();\n  if(!bookDesc) bookDesc=String(values&&values.intro||'').trim();\n  bookDesc=String(bookDesc).replace(/<br\\s*\\/?>/gi,'\\n');\n  var descHtml=esc(bookDesc).replace(/\\n/g,'<br>');\n  var archive='<div class=\"archive\"><div class=\"arch-t\">本书档案</div><div class=\"arch-b\">'+descHtml+'</div></div>';\n  // —— 人气角色 ——\n  var roles=[], rl=be.roleList||[];\n  for(var i=0;i<rl.length;i++){\n    var r=rl[i]||{}, nm=String(r.roleName||'').trim(); if(!nm)continue;\n    var tags=[], tl=r.tagList||[];\n    for(var t=0;t<tl.length&&tags.length<3;t++){var tn=String((tl[t]||{}).tagName||'').trim();if(tn)tags.push(tn)}\n    roles.push({n:nm,p:String(r.position||''),l:Number(r.likes||0),h:img(r.roleHeadIcon||''),t:tags,d:String(r.description||r.roleDesc||'')});\n  }\n  var rows='';\n  for(var j=0;j<roles.length;j++){\n    var r=roles[j], sub=[];\n    if(r.p)sub.push(r.p); if(r.l)sub.push('❤ '+num(r.l));\n    var payload=esc(JSON.stringify(r));\n    rows+='<div class=\"role\" data-i=\"'+j+'\" data-role=\"'+payload+'\">'\n      +(r.h?'<img class=\"av\" referrerpolicy=\"no-referrer\" src=\"'+esc(r.h)+'\">':'<span class=\"av ph\">✦</span>')\n      +'<span class=\"bd\"><span class=\"nm\">'+esc(r.n)+'</span>'+(sub.length?'<span class=\"sb\">'+esc(sub.join(' · '))+'</span>':'')+'</span><span class=\"go\">›</span></div>';\n  }\n  var rolePanel='';\n  if(roles.length){\n    rolePanel='<section class=\"panel\"><div class=\"ph\"><h2>人气角色</h2><span class=\"n\">'+roles.length+' 位</span></div>'+rows+'</section>';\n  }\n  // —— CSS：图卡浅色 + 角色弹窗深色磨砂（照抄速读谷）——\n  var css='<style>'\n   +'.wrap{font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;color:#333;line-height:1.7}'\n   +'.acard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#3aa675,#2f8f68);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px}'\n   +'.aav{width:58px;height:58px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.25);flex:none}.aav.ph{display:flex;align-items:center;justify-content:center;font-size:26px}'\n   +'.ainfo{flex:1;min-width:0}.an{font-size:17px;font-weight:750;display:flex;align-items:center;gap:8px}'\n   +'.lv{background:rgba(255,255,255,.25);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:600}'\n   +'.ad{font-size:12px;opacity:.92;margin-top:4px;line-height:1.5}.ab{font-size:12px;opacity:.75;margin-top:3px}'\n   +'.archive{border-radius:14px;padding:14px 16px;margin-bottom:16px;background:#fbfbfd}'\n   +'.arch-t{font-size:16px;font-weight:750;margin-bottom:8px;padding-left:10px;border-left:3px solid #3aa675}'\n   +'.arch-b{font-size:13px;color:#555;line-height:1.9}'\n   +'.panel{border-top:1px solid #eee;padding-top:14px}.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}'\n   +'.ph h2{font-size:16px;margin:0;font-weight:750}.ph .n{color:#999;font-size:12px}'\n   +'.role{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid #f2f2f2;cursor:pointer}'\n   +'.role:active{background:#fafafa}.av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#eee;flex:none}'\n   +'.av.ph{display:flex;align-items:center;justify-content:center;color:#ccc;font-size:20px}'\n   +'.bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nm{font-weight:650;font-size:14px}.sb{color:#999;font-size:12px}.go{color:#ccc;font-size:18px}'\n   +'.qdmask{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.74);display:none;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}'\n   +'.qdcard{width:100%;max-height:94%;overflow:auto;background:#0f1115;color:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.6);font-size:14px;-webkit-text-size-adjust:100%}'\n   +'.qdhero{position:relative;height:266px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14px}'\n   +'.qdblur{position:absolute;inset:-40px;background:linear-gradient(135deg,#3a2b1f,#1a1d26);background-size:cover;background-position:center;filter:blur(36px) brightness(.5);opacity:.85;transform:scale(1.15)}'\n   +'.qdhero:after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,.35) 0%,rgba(15,17,21,.15) 40%,#0f1115 100%)}'\n   +'.qdglow{position:absolute;top:44px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,120,.45),rgba(255,180,80,0) 70%);z-index:1}'\n   +'.qdav{position:relative;z-index:2;width:114px;height:114px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.9);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 6px rgba(255,215,130,.18)}'\n   +'.qdav.ph{display:flex;align-items:center;justify-content:center;font-size:46px;color:#fff;background:linear-gradient(135deg,#d9a441,#8a5a1e)}'\n   +'.qdntitle{position:relative;z-index:2;margin-top:12px;text-align:center}'\n   +'.qdnname{font-size:23px;font-weight:800;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.7)}'\n   +'.qdnsub{margin-top:6px;display:flex;gap:9px;justify-content:center;align-items:center;font-size:13px;color:#e9d6b0}'\n   +'.qdpos{background:rgba(255,215,130,.16);border:1px solid rgba(255,215,130,.4);color:#ffd982;border-radius:18px;padding:3px 10px}'\n   +'.qdlike{color:#ff9aa2}'\n   +'.qdwrap{position:relative;z-index:3;padding:6px 18px 34px;margin-top:-6px}'\n   +'.qdsec{margin-top:15px}'\n   +'.qdsh{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#f0d9a8;margin:0 0 10px}'\n   +'.qdsh:before{content:\"\";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#f5cf7a,#c98b2e)}'\n   +'.qdtags{display:flex;flex-wrap:wrap;gap:8px}'\n   +'.qdtag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#eae4da;border-radius:16px;padding:7px 12px;font-size:12px;backdrop-filter:blur(6px)}'\n   +'.qdtag.ghost{color:#8a8880}'\n   +'.qdgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}'\n   +'.qdcell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 14px}'\n   +'.qdcl{font-size:11px;color:#9a968d}'\n   +'.qdcv{.qdcv{margin-top:5px;font-size:16px;font-weight:750;color:#fff;word-break:break-all}'\n   +'.qdcv.hot{color:#ffd982}'\n   +'.qdsrc{margin-top:22px;text-align:center;color:#6a6862;font-size:11px}'\n   +'.qdclose{text-align:center;color:#8a8880;font-size:12px;padding:12px}'\n   +'</style>';\n  // —— 内联脚本：点角色卡弹深色磨砂面板（照抄速读谷 QD2_roleDetailHtml）——\n  var js='<script>(function(){'\n   +'var mask=document.createElement(\"div\");mask.className=\"qdmask\";document.body.appendChild(mask);'\n   +'function esc(s){s=(s==null)?\"\":String(s);return s.replace(/&/g,\"&amp;\").replace(/</g,\"&lt;\").replace(/>/g,\"&gt;\").replace(/\"/g,\"&quot;\")}'\n   +'function num(n){n=Number(n||0);if(n>=1e8)return (n/1e8).toFixed(1).replace(/\\\\.0$/,\"\")+\"亿\";if(n>=1e4)return (n/1e4).toFixed(1).replace(/\\\\.0$/,\"\")+\"万\";return String(n)}'\n   +'document.addEventListener(\"click\",function(e){'\n   +'if(e.target.closest(\".qdmask\")&&!e.target.closest(\".qdcard\")){mask.style.display=\"none\";return;}'\n   +'var row=e.target.closest(\".role\");if(!row)return;'\n   +'var r;try{r=JSON.parse(row.getAttribute(\"data-role\"))}catch(err){return;}'\n   +'var head=r.h?\\'<img class=\"qdav\" referrerpolicy=\"no-referrer\" src=\"\\'+r.h+\\'\">\\':\\'<div class=\"qdav ph\">✦</div>\\';'\n   +'var blur=r.h?\\'<div class=\"qdblur\" style=\"background-image:url(\\'+r.h+\\')\"></div>\\':\\'<div class=\"qdblur\"></div>\\';'\n   +'var tags=(r.t||[]);var tagHtml=\"\";for(var k=0;k<tags.length;k++)tagHtml+=\\'<span class=\"qdtag\">\\'+esc(tags[k])+\\'</span>\\';if(!tagHtml)tagHtml=\\'<span class=\"qdtag ghost\">暂无标签</span>\\';'\n   +'var nm=esc(r.n),pos=esc(r.p||\"角色\"),likes=num(r.l);'\n   +'mask.innerHTML=\\'<div class=\"qdcard\"><div class=\"qdhero\">\\'+blur+\\'<div class=\"qdglow\"></div>\\'+head'\n   +'+\\'<div class=\"qdntitle\"><div class=\"qdnname\">\\'+nm+\\'</div><div class=\"qdnsub\"><span class=\"qdpos\">\\'+pos+\\'</span><span class=\"qdlike\">❤ \\'+likes+\\'</span></div></div></div>\\''\n   +'+\\'<div class=\"qdwrap\"><div class=\"qdsec\"><div class=\"qdsh\">角色标签</div><div class=\"qdtags\">\\'+tagHtml+\\'</div></div>\\''\n   +'+\\'<div class=\"qdsec\"><div class=\"qdsh\">角色档案</div><div class=\"qdgrid\">\\''\n   +'+\\'<div class=\"qdcell\"><div class=\"qdcl\">姓名</div><div class=\"qdcv\">\\'+nm+\\'</div></div>\\''\n   +'+\\'<div class=\"qdcell\"><div class=\"qdcl\">定位</div><div class=\"qdcv\">\\'+pos+\\'</div></div>\\''\n   +'+\\'<div class=\"qdcell\"><div class=\"qdcl\">人气</div><div class=\"qdcv hot\">\\'+likes+\\'</div></div>\\''\n   +'+\\'<div class=\"qdcell\"><div class=\"qdcl\">标签数</div><div class=\"qdcv\">\\'+tags.length+\\'</div></div>\\''\n   +'+\\'</div></div><div class=\"qdsrc\">数据来源：起点中文网 · 角色卡</div><div class=\"qdclose\">点击空白处关闭</div></div></div>\\';'\n   +'mask.style.display=\"flex\";'\n   +'});'\n   +'})();<\\/script>';\n  return '<usehtml>'+css+'<div class=\"wrap\">'+authorCard+archive+rolePanel+'</div>'+js+'</usehtml>';\n})()",
+    "cacheDuration": 86400
+  }
+}
