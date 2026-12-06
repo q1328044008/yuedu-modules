@@ -2,9 +2,9 @@
   "id": "qidian-readers-circle",
   "title": "起点 · 书友圈评论",
   "description": "起点中文网官网的书友圈读者评论。书架上的任何起点书籍都会自动按书名与作者匹配到起点对应作品，在作品详情页直接显示读者讨论帖。数据来自起点移动官网公开接口，只读取公开评论，不登录、不下载正文。",
-  "author": "阅读",
+  "author": "Hermes (Nous Research)",
   "site": "https://m.qidian.com",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "requiredVersion": "3.0.2",
   "hosts": [
     "m.qidian.com",
