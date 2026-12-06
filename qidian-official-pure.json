@@ -2,9 +2,9 @@
   "id": "qidian-official-pure",
   "title": "起点官方评论·纯官方版",
   "description": "起点官方一手评论数据，零第三方服务器：段评数量气泡、神评论卡片、章末本章说、作者说，全部直连起点官方接口（argus 3DES 动态签名 + 起点 H5 搜索）。自动按书名+作者匹配正在读的书。不依赖任何自建/第三方服务。只读取公开评论，不登录。",
-  "author": "阅读",
+  "author": "Hermes (Nous Research)",
   "site": "https://www.qidian.com",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "requiredVersion": "3.0.2",
   "hosts": [
     "druidv6.if.qidian.com",
