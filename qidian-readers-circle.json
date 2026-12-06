@@ -1,0 +1,69 @@
+{
+  "id": "qidian-readers-circle",
+  "title": "起点 · 书友圈评论",
+  "description": "起点中文网官网的书友圈读者评论。书架上的任何起点书籍都会自动按书名与作者匹配到起点对应作品，在作品详情页直接显示读者讨论帖。数据来自起点移动官网公开接口，只读取公开评论，不登录、不下载正文。",
+  "author": "阅读",
+  "site": "https://m.qidian.com",
+  "version": "1.0.1",
+  "requiredVersion": "3.0.2",
+  "hosts": [
+    "m.qidian.com",
+    "druidv6.if.qidian.com"
+  ],
+  "rateLimit": "1/500",
+  "globalParams": [],
+  "modules": [],
+  "search": {
+    "title": "起点搜索",
+    "request": {
+      "url": "https://m.qidian.com/webcommon/search/list?kw={{keyword}}&pageNum=1&_csrfToken=a2f4e8c1-7b3d-4a29-9e56-c81d04f7b3a2",
+      "headers": {
+        "Cookie": "_csrfToken=a2f4e8c1-7b3d-4a29-9e56-c81d04f7b3a2",
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+      }
+    },
+    "cacheDuration": 3600,
+    "searchesAuthors": true,
+    "list": {
+      "items": "$.data.bookInfo.records[*]",
+      "title": "$.bName",
+      "author": "$.bAuth",
+      "intro": "$.desc",
+      "kind": "$.cat",
+      "url": "https://m.qidian.com/book/{{$.bid}}/",
+      "id": "$.bid"
+    }
+  },
+  "reviews": {
+    "request": {
+      "url": "https://druidv6.if.qidian.com/argus/api/v1/circle/getcirclepostlist?bookId={{id}}&pageSize=20",
+      "headers": {
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "QDReaderAndroid/7.9.484"
+      }
+    },
+    "cacheDuration": 1800,
+    "list": {
+      "items": "$.Data.TopicDataList[*]",
+      "text": "$.Body##\\[fn=\\d+\\]##",
+      "author": "$.UserName",
+      "date": "$.PostDate",
+      "likes": "$.StarCount"
+    }
+  },
+  "localizations": {
+    "zh-Hans": {
+      "title": "起点 · 书友圈评论",
+      "description": "起点中文网官网的书友圈读者评论。书架上的任何起点书籍都会自动按书名与作者匹配到起点对应作品，在作品详情页直接显示读者讨论帖。数据来自起点移动官网公开页面，只读取公开评论，不登录、不下载正文。"
+    },
+    "en": {
+      "title": "Qidian · Readers Circle",
+      "description": "Reader posts from the official Qidian mobile site. Any Qidian book on your shelf is matched automatically by title and author, and its discussion posts show up on the work's detail page. Public comments only, from open web pages — no sign-in, no book downloads."
+    },
+    "ja": {
+      "title": "起点（チーディアン）· 書友圏コメント",
+      "description": "起点移動版公式サイトの読者ディスカッション。書架にある起点の書籍は書名と著者名で自動マッチングされ、作品詳細ページにコメントが表示されます。公開コメントのみを取得し、ログインや本文のダウンロードは行いません。"
+    }
+  }
+}
