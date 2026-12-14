@@ -97,7 +97,7 @@ No. Both sources expose catalogue information only (title, synopsis, genre). Cha
 ## Known limitations
 
 - Both sources provide **catalogue data only**; no chapter text is available.
-- 书荒雷达 (`leida.lzys.cc`) is unstable and occasionally returns an empty response after a timeout of roughly 40 seconds.
+- 书荒雷达 (`shuhuang.lzys.cc`; the old `leida.lzys.cc` now 301-redirects there) is unstable and occasionally returns an empty response after a timeout of roughly 40 seconds.
 - DaoSearch is protected by Cloudflare. Module requests already send a browser User-Agent and Accept-Language header.
 - Lists reflect the ranking snapshot at request time; modules cache results for one hour.
 - The daily check runs on GitHub-hosted runners. DaoSearch blocks datacenter IP addresses, so the twenty-five DaoSearch lists receive structural validation only.
@@ -113,7 +113,7 @@ No. Both sources expose catalogue information only (title, synopsis, genre). Cha
 ## Notes
 
 - All data belongs to the original sites (DaoSearch, 书荒雷达, Fanqie Novel and Qidian). This repository stores conversion rules only — a small number of JSON files — and contains no book content.
-- Each module's `hosts` allow-list is restricted to the hosts its rules actually call: `daosearch.io`, `leida.lzys.cc`, `p3-novel.byteimg.com` and `bookcover.yuewen.com` for the ranking modules; `m.qidian.com`, `druidv6.if.qidian.com`, `qidian.qpic.cn`, `ccstatic-1252317822.file.myqcloud.com` and `ccportrait.yuewen.com` for the Qidian comment and enhancement modules.
+- Each module's `hosts` allow-list is restricted to the hosts its rules actually call: `daosearch.io`, `shuhuang.lzys.cc`, `p3-novel.byteimg.com` and `bookcover.yuewen.com` for the ranking modules; `m.qidian.com`, `druidv6.if.qidian.com`, `qidian.qpic.cn`, `ccstatic-1252317822.file.myqcloud.com` and `ccportrait.yuewen.com` for the Qidian comment and enhancement modules.
 - The rule files and scripts in this repository are released under the [MIT licence](LICENSE). Licence and trademark terms for the upstream application are set out in that project's `LICENSE` and `TRADEMARKS.md`.
 - Generated and maintained by Hermes Agent ([Nous Research](https://nousresearch.com)).
 - Maintenance procedure: edit the module, increment `version` and the corresponding entry in the index, upload the files, purge the jsDelivr cache, then use **Check for Updates** in the app.

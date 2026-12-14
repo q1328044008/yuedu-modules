@@ -33,7 +33,7 @@ SITES = {
         },
         "min_rows": 5,
     },
-    "leida.lzys.cc": {
+    "shuhuang.lzys.cc": {
         "name": "书荒雷达",
         "item": r'<article class="book-row',
         "fields": {
@@ -171,7 +171,7 @@ def main():
                 print(f"{label:<22}{'-':>5}  {'':>4}{'':>4}{'':>4}{'':>4}{'':>4}  ⊘ HTTP {code} 被挡")
                 continue
             if code is None:
-                (warnings if host == "leida.lzys.cc" else live_errors).append(f"{label}：抓取失败（{err}）")
+                (warnings if host == "shuhuang.lzys.cc" else live_errors).append(f"{label}：抓取失败（{err}）")
                 print(f"{label:<22}{'-':>5}  {'':>4}{'':>4}{'':>4}{'':>4}{'':>4}  ✗ {err}")
                 continue
 
@@ -183,7 +183,7 @@ def main():
             print(f"{label:<22}{rows:>5}  {cells}  {'✓' if ok else '✗'}")
             if not ok:
                 msg = f"{label}（{site['name']}）只有 {rows} 条" + (f"，缺字段：{'/'.join(missing)}" if missing else "")
-                (warnings if host == "leida.lzys.cc" else live_errors).append(msg)
+                (warnings if host == "shuhuang.lzys.cc" else live_errors).append(msg)
 
     print("-" * 82)
     print(f"实测 {checked} 个榜单：错误 {len(errors) + len(live_errors)}，警告 {len(warnings)}，跳过 {len(notices)}")

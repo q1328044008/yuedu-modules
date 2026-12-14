@@ -97,7 +97,7 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 ## 已知限制
 
 - 兩個資料來源僅提供**書目資訊**，不含正文內容。
-- 書荒雷達（`leida.lzys.cc`）服務不穩定，偶發約 40 秒逾時後回傳空內容。
+- 書荒雷達（`shuhuang.lzys.cc`，舊網域 `leida.lzys.cc` 已 301 跳轉）服務不穩定，偶發約 40 秒逾時後回傳空內容。
 - DaoSearch 部署於 Cloudflare 之後，模組請求已附帶瀏覽器 User-Agent 與 Accept-Language 標頭。
 - 榜單為請求當下的排名快照，模組快取一小時。
 - 定時檢查執行於 GitHub 託管環境。DaoSearch 會攔截資料中心 IP，因此其中二十五項榜單僅執行結構校驗。
@@ -113,7 +113,7 @@ https://cdn.jsdelivr.net/gh/q1328044008/yuedu-modules@main/repo.json
 ## 說明
 
 - 資料版權歸原網站（DaoSearch、書荒雷達、番茄小說、起點中文網）所有。本倉庫僅儲存轉換規則，即若干 JSON 檔，不包含任何書籍內容。
-- 各模組的 `hosts` 白名單僅開放規則實際請求的主機：榜單模組為 `daosearch.io`、`leida.lzys.cc`、`p3-novel.byteimg.com`、`bookcover.yuewen.com`；起點評論與增強模組為 `m.qidian.com`、`druidv6.if.qidian.com`、`qidian.qpic.cn`、`ccstatic-1252317822.file.myqcloud.com`、`ccportrait.yuewen.com`。
+- 各模組的 `hosts` 白名單僅開放規則實際請求的主機：榜單模組為 `daosearch.io`、`shuhuang.lzys.cc`、`p3-novel.byteimg.com`、`bookcover.yuewen.com`；起點評論與增強模組為 `m.qidian.com`、`druidv6.if.qidian.com`、`qidian.qpic.cn`、`ccstatic-1252317822.file.myqcloud.com`、`ccportrait.yuewen.com`。
 - 本倉庫的規則檔與腳本採用 [MIT 許可](LICENSE)。上游應用的許可與商標條款以該專案倉庫中的 `LICENSE` 與 `TRADEMARKS.md` 為準。
 - 本專案由 Hermes Agent（[Nous Research](https://nousresearch.com)）產生並持續維護。
 - 維護流程：修改模組 → 提高 `version` 並同步索引中的版本號 → 上傳檔案 → 清除 jsDelivr 快取 → 於應用程式內執行「檢查更新」。
