@@ -4,7 +4,7 @@
   "description": "起点官方一手评论数据，零第三方服务器：段评数量气泡、神评论卡片、章末本章说、作者说，全部直连起点官方接口（argus 3DES 动态签名 + 起点 H5 搜索）。自动按书名+作者匹配正在读的书。不依赖任何自建/第三方服务。只读取公开评论，不登录。",
   "author": "Hermes (Nous Research)",
   "site": "https://www.qidian.com",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "requiredVersion": "3.0.2",
   "hosts": [
     "druidv6.if.qidian.com",
@@ -67,7 +67,7 @@
         "headers": {
           "Accept": "application/json"
         },
-        "script": "(function(){\n  // 起点官方 M 站本章说接口 reviewlist4m，paragraphId=-1 表示本章说\n  // csrfToken 用随机 UUID（与 search/段评块一致），URL 与 Cookie 同名即可通过，无需登录\n  var t = java.randomUUID();\n  var bookId    = String(values.id          != null ? values.id          : '');\n  var chapterId = String(values.chapterId   != null ? values.chapterId   : '');\n  var pageNum   = parseInt(values.page, 10);\n  if (!pageNum || pageNum < 1) pageNum = 1;\n  // 卡片只画第一页，第一页只取 6 条：条数一多，卡片会被缩到看不清。\n  // 列表翻页：第 2 页再取接口第 1 页剩下的（最多 100 条），第 3 页起取接口第 2、3… 页，一条不漏。\n  var apiPage   = pageNum <= 2 ? 1 : pageNum - 1;\n  // list.items 的 @js: 只拿得到 result，看不到 page；把这次请求的页码记到脚本上下文里\n  try { globalThis.__zjuheChapterPage = pageNum; } catch (e) {}\n  request.url = 'https://m.qidian.com/webcommon/chapterreview/reviewlist4m'\n    + '?bookId=' + encodeURIComponent(bookId)\n    + '&chapterId=' + encodeURIComponent(chapterId)\n    + '&paragraphId=-1'\n    + '&page=' + apiPage\n    + '&pageSize=100'\n    + '&_zjp=' + pageNum\n    + '&_csrfToken=' + t;\n  request.method = 'GET';\n  request.body = null;\n  request.headers = {\n    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',\n    'Referer': 'https://m.qidian.com/',\n    'Accept': 'application/json, text/plain, */*',\n    'Cookie': '_csrfToken=' + t\n  };\n  return JSON.stringify(request);\n})()"
+        "script": "(function(){\n  // 起点官方 M 站本章说接口 reviewlist4m，paragraphId=-1 表示本章说\n  // csrfToken 用随机 UUID（与 search/段评块一致），URL 与 Cookie 同名即可通过，无需登录\n  var t = java.randomUUID();\n  var bookId    = String(values.id          != null ? values.id          : '');\n  var chapterId = String(values.chapterId   != null ? values.chapterId   : '');\n  var pageNum   = parseInt(values.page, 10);\n  if (!pageNum || pageNum < 1) pageNum = 1;\n  // 卡片只画第一页，第一页只取 6 条：条数一多，卡片会被缩到看不清。\n  // 列表翻页：第 2 页再取接口第 1 页剩下的（最多 100 条），第 3 页起取接口第 2、3… 页，一条不漏。\n  var apiPage   = pageNum <= 2 ? 1 : pageNum - 1;\n  // 第一页直接向接口要 4 条（起点首页还会多带 2 条精华，实际最多 6 条），\n  // 这样不管 App 卡片画多少条，第一页天生只有 6 条，卡片不会被撑高缩小。\n  var pageSize  = pageNum === 1 ? 4 : 100;\n  // list.items 的 @js: 只拿得到 result，看不到 page；把这次请求的页码记到脚本上下文里\n  try { globalThis.__zjuheChapterPage = pageNum; } catch (e) {}\n  request.url = 'https://m.qidian.com/webcommon/chapterreview/reviewlist4m'\n    + '?bookId=' + encodeURIComponent(bookId)\n    + '&chapterId=' + encodeURIComponent(chapterId)\n    + '&paragraphId=-1'\n    + '&page=' + apiPage\n    + '&pageSize=' + pageSize\n    + '&_zjp=' + pageNum\n    + '&_csrfToken=' + t;\n  request.method = 'GET';\n  request.body = null;\n  request.headers = {\n    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',\n    'Referer': 'https://m.qidian.com/',\n    'Accept': 'application/json, text/plain, */*',\n    'Cookie': '_csrfToken=' + t\n  };\n  return JSON.stringify(request);\n})()"
       },
       "cacheDuration": 300,
       "list": {
