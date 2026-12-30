@@ -4,7 +4,7 @@
   "description": "起点官方一手评论数据，零第三方服务器：段评数量气泡、神评论卡片、章末本章说、作者说，全部直连起点官方接口（argus 3DES 动态签名 + 起点 H5 搜索）。自动按书名+作者匹配正在读的书。不依赖任何自建/第三方服务。只读取公开评论，不登录。",
   "author": "Hermes (Nous Research)",
   "site": "https://www.qidian.com",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "requiredVersion": "3.0.2",
   "hosts": [
     "druidv6.if.qidian.com",
@@ -111,20 +111,15 @@
       },
       "cacheDuration": 300,
       "list": {
-        "items": "@js:(function(){\n  function num(v){ var n=parseInt(v,10); return isNaN(n)?0:n; }\n  function clean(s){\n    return String(s||'').replace(/\\u3000/g,'')\n      .replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ')\n      .replace(/[\\r\\n\\t]+/g,' ').replace(/\\s+/g,' ').trim();\n  }\n  var merged = typeof result === 'string' ? JSON.parse(result) : result;\n  var argus = merged && merged.counts;\n  argus = typeof argus === 'string' ? JSON.parse(argus) : argus;\n  var body = merged && merged.body;\n  body = typeof body === 'string' ? JSON.parse(body) : body;\n\n  // 正文按 <p> 拆段，ParagraphId(1..N) 一一对应；quote 取段首文字供本地书文本匹配\n  var texts = [];\n  var ci = ((body && body.data) || {}).chapterInfo || {};\n  var content = String(ci.content || '');\n  var parts = content.split(/<p\\s*\\/?>/i);\n  for (var i=0;i<parts.length;i++){\n    var t = clean(parts[i]);\n    if (t) texts.push(t);\n  }\n\n  var d = (argus && argus.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var out = [];\n  for (var i=0;i<L.length;i++){\n    var row = L[i] || {};\n    var pid = num(row.ParagraphId);\n    var cnt = num(row.CommentCount);\n    if (pid < 1 || cnt <= 0) continue;   // -1 是章末本章说；cnt<=0 不出气泡\n    var quote = texts[pid-1] || '';\n    if (quote.length > 40) quote = quote.slice(0,40);\n    if (quote.length < 4) quote = '';     // 太短无法文本匹配，退回 index\n    out.push({ count:String(cnt), index:String(pid), id:String(pid), quote:quote });\n  }\n  return JSON.stringify(out);\n})()",
+        "items": "@js:(function(){\n  // getchapterrepagesummary 一次给全：每段有评论的段（ParagraphId）、条数、是否热门/有语音。\n  // 起点把「章名」当 ParagraphId = -1，这里标成 title，让气泡挂在章名后面。\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  var d = (raw && raw.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var out = [];\n  for (var i = 0; i < L.length; i++) {\n    var row = L[i] || {};\n    var pid = parseInt(row.ParagraphId, 10);\n    var cnt = parseInt(row.CommentCount, 10);\n    if (isNaN(pid) || isNaN(cnt) || cnt <= 0) continue;\n    var hot = row.HasHotComment ? 'true' : '';\n    var voice = row.HasAudio ? 'true' : '';\n    if (pid === -1) {\n      out.push({ count: String(cnt), id: '-1', isTitle: 'true', hot: hot, voice: voice });\n      continue;\n    }\n    out.push({ count: String(cnt), index: String(pid), id: String(pid), hot: hot, voice: voice });\n  }\n  return JSON.stringify(out);\n})()",
         "count": "$.count",
         "index": "$.index",
         "id": "$.id",
-        "quote": "$.quote"
+        "title": "$.isTitle",
+        "hot": "$.hot",
+        "voice": "$.voice"
       },
-      "paragraphCount": "@js:(function(){\n  function num(v){ var n=parseInt(v,10); return isNaN(n)?0:n; }\n  var merged = typeof result === 'string' ? JSON.parse(result) : result;\n  var argus = merged && merged.counts;\n  argus = typeof argus === 'string' ? JSON.parse(argus) : argus;\n  var d = (argus && argus.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var mx = 0;\n  for (var i=0;i<L.length;i++){ var p=num((L[i]||{}).ParagraphId); if(p>mx)mx=p; }\n  return String(mx);\n})()",
-      "bodyRequest": {
-        "url": "https://druidv6.if.qidian.com/argus/api/v1/chapter/getMChapterInfo?bookId={{id}}&chapterId={{chapterId}}",
-        "headers": {
-          "Accept": "application/json"
-        },
-        "script": "(function(){\n  var t=java.randomUUID();\n  var bookId=String(values.id!=null?values.id:'');\n  var chapterId=String(values.chapterId!=null?values.chapterId:'');\n  request.url='https://m.qidian.com/webcommon/chapter/getMChapterInfo'\n    +'?bookId='+encodeURIComponent(bookId)\n    +'&chapterId='+encodeURIComponent(chapterId)\n    +'&_csrfToken='+t;\n  request.method='GET'; request.body=null;\n  request.headers={\n    'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',\n    'Referer':'https://m.qidian.com/',\n    'Accept':'application/json, text/plain, */*',\n    'Cookie':'_csrfToken='+t\n  };\n  return JSON.stringify(request);\n})()"
-      }
+      "paragraphCount": "@js:(function(){\n  // 站点这一章一共多少段（取最大 ParagraphId）\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  var d = (raw && raw.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var mx = 0;\n  for (var i = 0; i < L.length; i++) {\n    var p = parseInt((L[i] || {}).ParagraphId, 10);\n    if (p > mx) mx = p;\n  }\n  return mx > 0 ? String(mx) : '';\n})()"
     },
     "hot": {
       "request": {
@@ -136,15 +131,12 @@
       },
       "cacheDuration": 300,
       "list": {
-        "items": "@js:(function(){var raw=typeof result==='string'?JSON.parse(result):result;var d=(raw&&raw.Data)||{};var R=d.Reviews||[];var out=[];for(var i=0;i<R.length;i++){var r=R[i]||{};var pid=parseInt(r.ParagraphId,10);if(isNaN(pid)||pid<1)continue;var txt=String(r.Content||'').replace(/[\\[]fn=\\d+[\\]]/g,'').trim();if(!txt)continue;out.push({content:txt,nickname:'',likeCount:'0',quote:'',paragraphId:String(pid)});}return JSON.stringify(out);})()",
+        "items": "@js:(function(){\n  // 热评：同一份 getchapterrepagesummary 的 Reviews（每段一条）——段号作 index，方便对齐\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  var d = (raw && raw.Data) || {};\n  var R = d.Reviews || [];\n  var out = [];\n  for (var i = 0; i < R.length; i++) {\n    var r = R[i] || {};\n    var pid = parseInt(r.ParagraphId, 10);\n    if (isNaN(pid) || pid < 1) continue;\n    var txt = String(r.Content || '').replace(/[\\[]fn=\\d+[\\]]/g, '').trim();\n    if (!txt) continue;\n    out.push({ content: txt, index: String(pid), id: String(pid) });\n  }\n  return JSON.stringify(out);\n})()",
         "text": "$.content",
-        "author": "$.nickname",
-        "likes": "$.likeCount",
-        "quote": "$.quote",
-        "index": "$.paragraphId",
-        "id": "$.paragraphId"
+        "index": "$.index",
+        "id": "$.id"
       },
-      "paragraphCount": "@js:(function(){var raw=typeof result==='string'?JSON.parse(result):result;var d=(raw&&raw.Data)||{};var L=(d.Getparagraphscommentcounts||{}).DataList||[];var mx=0;for(var i=0;i<L.length;i++){var p=parseInt((L[i]||{}).ParagraphId,10);if(!isNaN(p)&&p>mx)mx=p;}return String(mx);})()"
+      "paragraphCount": "@js:(function(){\n  // 站点这一章一共多少段（取最大 ParagraphId）\n  var raw = typeof result === 'string' ? JSON.parse(result) : result;\n  var d = (raw && raw.Data) || {};\n  var L = (d.Getparagraphscommentcounts || {}).DataList || [];\n  var mx = 0;\n  for (var i = 0; i < L.length; i++) {\n    var p = parseInt((L[i] || {}).ParagraphId, 10);\n    if (p > mx) mx = p;\n  }\n  return mx > 0 ? String(mx) : '';\n})()"
     },
     "authorSay": {
       "request": {
